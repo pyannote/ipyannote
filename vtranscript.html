@@ -1,0 +1,634 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vertical transcript · ipyannote</title><meta name="description" content="Read a longer transcript in a vertical, scrollable view."><link rel="icon" href="assets/favicon.svg?v=204f6194136f" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=057364510bdf"><link rel="stylesheet" href="assets/highlight.css"><script src="assets/site.js?v=f313e08cc8c8" defer></script></head><body class="widget-reference">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="header-inner"><button id="menu" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><a href="index.html" class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 24" fill="#008b61">
+  <path id="pyannote-mark" d="M8.897 3.32A3.024 3.024 0 0 1 11.9.706h.566l-3.03 22.588c-1.705 0-3.02-1.492-2.795-3.172L8.897 3.32ZM4.728 6.585a2.447 2.447 0 0 1 2.43-2.115l-2.02 15.06a1.872 1.872 0 0 1-1.863-2.115l1.453-10.83ZM1.626 8.827a1.57 1.57 0 0 1 1.557-1.345l-1.285 9.036a1.182 1.182 0 0 1-1.175-1.345l.903-6.346ZM13.69 5.223l.606-4.517h11.375c1.939 0 3.379 1.784 2.958 3.665l-1.683 7.53a3.026 3.026 0 0 1-2.959 2.358h-4.31a3.024 3.024 0 0 0-3.004 2.613l-.51 3.808a3.024 3.024 0 0 1-3.005 2.614h-1.892l1.818-13.553h7.975a2.27 2.27 0 0 0 2.22-1.769c.315-1.41-.765-2.749-2.22-2.749H13.69Z"/>
+</svg>ipyannote</a><span class="version">1.0.0</span><button id="search-open" class="search-open" aria-label="Search documentation"><span>Search documentation…</span><kbd>⌘ K</kbd></button><div class="header-links"><a href="https://github.com/pyannote/ipyannote">GitHub</a><a href="https://www.pyannote.ai" class="external">pyannoteAI</a><button id="theme" class="theme" aria-label="Toggle color theme">◐</button></div></div></header>
+<div class="shell"><nav class="sidebar" aria-label="Documentation"><div class="nav-group"><h2><a href="introduction.html">Getting started</a></h2><a href="introduction.html">Introduction</a><a href="installation.html">Installation</a></div><div class="nav-group"><h2><a href="widgets.html">Widgets</a></h2><a href="waveform.html">Waveform</a><a href="controls.html">Controls</a><a href="labels.html">Labels</a><a href="htranscript.html">Horizontal transcript</a><a href="vtranscript.html" class="current" aria-current="page">Vertical transcript</a><a href="series.html">Time series</a><a href="timeline.html">Timeline</a><a href="spectrogram.html">Spectrogram</a></div><div class="nav-group"><h2><a href="applications.html">Applications</a></h2><a href="annotation.html">Annotation editor</a><a href="itranscription.html">Transcription viewer</a><a href="der.html">Diarization errors</a><a href="wer.html">Transcription errors</a></div><div class="nav-group"><h2><a href="synchronization.html">Guides</a></h2><a href="synchronization.html">Synchronize views</a><a href="observe.html">Respond to edits in Python</a><a href="audio.html">Audio &amp; data formats</a><a href="shortcuts.html">Mouse, keyboard &amp; gamepad</a><a href="embedding.html">Embed in a website</a></div><div class="nav-group"><h2><a href="reference.html">Reference &amp; support</a></h2><a href="reference.html">Python API</a><a href="troubleshooting.html">Troubleshooting</a><a href="development.html">Development &amp; deployment</a><a href="license.html">License</a></div></nav><main id="content"><div class="eyebrow">Widgets</div><div class="title-row"><h1>Vertical transcript</h1><button id="copy-page" class="copy-page" data-source="sources/vtranscript.md">Copy page</button></div><article class="article"><p>Read a longer transcript in a vertical, scrollable view.</p>
+<div class="widget-demo" id="live-example"><div class="notebook-example browser-window live-example"><div class="browser-bar notebook-window-header"><div class="browser-tabs"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>vtranscript.ipynb</span><button type="button" class="setup-toggle" aria-expanded="true">Hide sample setup cell</button></div></div><div class="nb-row"><span class="nb-prompt">In [1]:</span><div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote</span><span class="w"> </span><span class="kn">import</span> <span class="n">sample</span>
+
+<span class="n">entries</span> <span class="o">=</span> <span class="n">sample</span><span class="o">.</span><span class="n">TRANSCRIPT</span>
+<span class="c1"># [{"start": 0.125, "end": 3.225, "speaker": "SPEAKER_00",</span>
+<span class="c1">#   "text": "So picture like a typical Tuesday morning meeting, right?"}, ...]</span>
+
+<span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"SPEAKER_00"</span><span class="p">:</span> <span class="s2">"#008b61"</span><span class="p">,</span> <span class="s2">"SPEAKER_01"</span><span class="p">:</span> <span class="s2">"#7661c4"</span><span class="p">}</span>
+<span class="c1"># SPEAKER_00 is green and SPEAKER_01 is purple.</span>
+</code></pre></div></div><div class="nb-row"><span class="nb-prompt">In [2]:</span><div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote</span><span class="w"> </span><span class="kn">import</span> <span class="n">VTranscript</span><span class="p">,</span> <span class="n">Labels</span>
+
+<span class="n">widget</span> <span class="o">=</span> <span class="n">VTranscript</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">Labels</span><span class="p">(</span><span class="n">colors</span><span class="p">),</span> <span class="n">height</span><span class="o">=</span><span class="s2">"220px"</span><span class="p">)</span>
+<span class="n">widget</span>
+</code></pre></div></div><div class="nb-row nb-output"><span class="nb-prompt">Out[2]:</span><div class="example-body"><p class="example-status" role="status">Loading widgets…</p><script type="application/vnd.jupyter.widget-view+json">
+{"version_major": 2, "version_minor": 0, "model_id": "b4f149800e4442a6949815296728eb96"}
+</script>
+</div></div></div><div class="example-actions"><a href="notebooks/vtranscript.ipynb" download>Download notebook</a></div>
+<h2 id="usage">Usage</h2>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote</span><span class="w"> </span><span class="kn">import</span> <span class="n">VTranscript</span>
+
+<span class="n">VTranscript</span><span class="p">(</span>
+    <span class="n">transcript</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span>
+    <span class="n">labels</span><span class="p">:</span> <span class="n">ipyannote</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">labels</span><span class="o">.</span><span class="n">Labels</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">height</span><span class="o">=</span><span class="s1">'200px'</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<p>Each entry contains <code>start</code>, <code>end</code>, <code>speaker</code>, and <code>text</code>. Set <code>height</code> to a CSS size such as <code>"240px"</code>. Clicking an entry seeks to its start when connected to a player. The playhead highlights the active segment.</p>
+<p>This widget exposes <code>current_time</code> but no zoom or shared time-axis traits. <code>sync_views</code> links the supported traits automatically.</p>
+<h3 id="parameters">Parameters</h3>
+<dl class="parameter-list"><dt><code>transcript</code> <span class="parameter-type">list of dictionaries</span><span class="parameter-default">Required</span></dt><dd><p>Use timestamps at any level of detail. Each entry can represent a word, a phrase, or an entire speaker turn. Include <code>speaker</code>, <code>text</code>, and the <code>start</code> and <code>end</code> times in seconds.</p><p class="parameter-example"><span>Example value</span> <code>[{&quot;start&quot;: 0.1, &quot;end&quot;: 0.3, &quot;speaker&quot;: &quot;SPEAKER_00&quot;, &quot;text&quot;: &quot;Hello&quot;}]</code></p></dd><dt><code>labels</code> <span class="parameter-type">Labels widget or None</span><span class="parameter-default">Optional · default: <code>None</code></span></dt><dd><p>Shared speaker names and colors. Pass the same <code>Labels</code> instance to several widgets to keep their colors consistent. Omit to create a label pool automatically; this parameter accepts a widget, not a color dictionary.</p><p class="parameter-example"><span>Example value</span> <code>Labels({&quot;SPEAKER_00&quot;: &quot;#008b61&quot;, &quot;SPEAKER_01&quot;: &quot;#7661c4&quot;})</code></p></dd><dt><code>height</code> <span class="parameter-type">CSS size string</span><span class="parameter-default">Optional · default: <code>&#x27;200px&#x27;</code></span></dt><dd><p>Height of the scrolling transcript viewport. Use a CSS size, rather than the integer pixel height used by plots.</p><p class="parameter-example"><span>Example value</span> <code>&quot;220px&quot;</code></p></dd></dl>
+
+<h2 id="synchronized-state">Synchronized state</h2>
+<p><strong>In a notebook</strong>, each heading below shows how to read an attribute in Python. To change a writable attribute, assign it a new value. Try this after running the example above.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">widget</span><span class="o">.</span><span class="n">current_time</span><span class="p">)</span>  <span class="c1"># Read the current value</span>
+<span class="n">widget</span><span class="o">.</span><span class="n">current_time</span> <span class="o">=</span> <span class="mf">10.0</span>  <span class="c1"># Move the playhead to 10 seconds</span>
+</code></pre></div>
+
+<p><strong>On this page</strong>, interact with the widget above and watch the values below change. You can also edit values here to update the widget. Reload the page to reset your changes.</p>
+<p>The Jupyter <img class="jupyter-icon" src="assets/jupyter.svg" alt="" width="18" height="20"> icon marks settings that need a live notebook. To see a shortened value in full, hover over it or focus it with <kbd>Tab</kbd>.</p>
+<script type="application/vnd.jupyter.widget-view+json">
+{"version_major": 2, "version_minor": 0, "model_id": "8e82f29119f9480ab5a4de3724f85921"}
+</script>
+</div></article><div class="pagination"><a href="htranscript.html"><small>Previous</small>Horizontal transcript</a><a href="series.html"><small>Next</small>Time series</a></div><footer><span>From <a href="https://www.pyannote.ai">pyannoteAI</a>, with 💚.</span><span><a href="license.html">MIT licensed · free to use</a></span></footer></main><aside class="toc" aria-label="On this page"><h2>On this page</h2><div class="toc">
+<ul>
+<li><a href="#usage">Usage</a><ul>
+<li><a href="#parameters">Parameters</a></li>
+</ul>
+</li>
+<li><a href="#synchronized-state">Synchronized state</a></li>
+</ul>
+</div>
+</aside></div>
+<dialog id="search-dialog" aria-label="Search documentation"><div class="search-row"><input id="search-input" type="search" placeholder="Search widgets, guides, and API…" aria-label="Search query"><button id="search-close" aria-label="Close search">Esc</button></div><div id="search-results" aria-live="polite"></div></dialog>
+
+
+<!-- Load require.js. Delete this if your page already loads require.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js" crossorigin="anonymous"></script>
+
+<script type="application/vnd.jupyter.widget-state+json">
+{
+  "version_major": 2,
+  "version_minor": 0,
+  "state": {
+    "5dcc3ac27d0f4c898c8d71e2ba555434": {
+      "model_name": "AnyModel",
+      "model_module": "anywidget",
+      "model_module_version": "~0.11.*",
+      "state": {
+        "_anywidget_id": "ipyannote.blocks.labels.Labels",
+        "_css": ".ipyannote-labels button{border-radius:0;border:0;cursor:pointer;font-family:Roboto,sans-serif;font-size:1em;margin:2px;padding:3px 10px;transition:transform .25s ease-in-out}\n",
+        "_dom_classes": [],
+        "_esm": "function d(e){if(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(e))return e;let n=document.createElement(\"div\");n.style.color=e,document.body.appendChild(n);let t=getComputedStyle(n).color;document.body.removeChild(n);let a=t.match(/rgba?\\(\\s*(\\d+),\\s*(\\d+),\\s*(\\d+)/);if(!a)return\"#000000\";let i=parseInt(a[1],10),l=parseInt(a[2],10),r=parseInt(a[3],10);return\"#\"+[i,l,r].map(s=>s.toString(16).padStart(2,\"0\")).join(\"\")}var g=e=>{let n=/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.exec(e);if(!n)return null;let t=n[1];return t.length===3&&(t=t.split(\"\").map(a=>a+a).join(\"\")),\"#\"+t},p=e=>{let n=g(e);if(!n)return!1;let t=parseInt(n.slice(1),16),a=t>>16&255,i=t>>8&255,l=t&255;return .2126*a+.7152*i+.0722*l>128};function b({model:e,el:n}){let t=document.createElement(\"div\");t.tabIndex=-1;function a(){let i={...e.get(\"labels\")},l=e.get(\"active_label\");for(;t.firstChild;)t.removeChild(t.firstChild);for(let r in i){let s=r==l,o=document.createElement(\"button\");o.addEventListener(\"click\",()=>{e.get(\"active_label\")==r?e.set(\"active_label\",null):e.set(\"active_label\",r),e.save_changes()}),o.textContent=r,o.style.backgroundColor=i[r];let c=p(d(i[r]))?\"black\":\"white\";o.style.color=c,s&&(o.classList.add(\"active_label\"),c===\"white\"?o.style.backgroundImage=\"repeating-linear-gradient(45deg, transparent, transparent 10px, #888 10px, #888 15px)\":o.style.backgroundImage=\"repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 1) 10px, rgba(255, 255, 255, 1) 15px)\"),t.appendChild(o)}}return e.on(\"change:labels\",a),e.on(\"change:active_label\",a),a(),n.classList.add(\"ipyannote\",\"ipyannote-labels\"),n.appendChild(t),()=>{}}var y={render:b};export{y as default};\n",
+        "_model_module": "anywidget",
+        "_model_module_version": "~0.11.*",
+        "_model_name": "AnyModel",
+        "_view_count": null,
+        "_view_module": "anywidget",
+        "_view_module_version": "~0.11.*",
+        "_view_name": "AnyView",
+        "active_label": null,
+        "labels": {
+          "SPEAKER_00": "#008b61",
+          "SPEAKER_01": "#7661c4"
+        },
+        "layout": "IPY_MODEL_c0654914f4aa453595250cfc34c1c375",
+        "tabbable": null,
+        "tooltip": null
+      }
+    },
+    "c0654914f4aa453595250cfc34c1c375": {
+      "model_name": "LayoutModel",
+      "model_module": "@jupyter-widgets/base",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/base",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LayoutModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/base",
+        "_view_module_version": "2.0.0",
+        "_view_name": "LayoutView",
+        "align_content": null,
+        "align_items": null,
+        "align_self": null,
+        "border_bottom": null,
+        "border_left": null,
+        "border_right": null,
+        "border_top": null,
+        "bottom": null,
+        "display": null,
+        "flex": null,
+        "flex_flow": null,
+        "grid_area": null,
+        "grid_auto_columns": null,
+        "grid_auto_flow": null,
+        "grid_auto_rows": null,
+        "grid_column": null,
+        "grid_gap": null,
+        "grid_row": null,
+        "grid_template_areas": null,
+        "grid_template_columns": null,
+        "grid_template_rows": null,
+        "height": null,
+        "justify_content": null,
+        "justify_items": null,
+        "left": null,
+        "margin": null,
+        "max_height": null,
+        "max_width": null,
+        "min_height": null,
+        "min_width": null,
+        "object_fit": null,
+        "object_position": null,
+        "order": null,
+        "overflow": null,
+        "padding": null,
+        "right": null,
+        "top": null,
+        "visibility": null,
+        "width": null
+      }
+    },
+    "8e82f29119f9480ab5a4de3724f85921": {
+      "model_name": "AnyModel",
+      "model_module": "anywidget",
+      "model_module_version": "~0.11.*",
+      "state": {
+        "_anywidget_id": "ipyannote.utils.trait_inspector.TraitInspector",
+        "_css": ".ipyannote-trait-inspector{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;font:14px/1.55 system-ui,sans-serif;color:var(--ink, inherit)}.ipyannote-trait-inspector section{border:1px solid var(--line, #abb6b966);border-radius:12px;padding:16px;margin:0 0 16px}.ipyannote-trait-inspector .trait-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.ipyannote-trait-inspector h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;min-width:0;margin:0;font-size:16px;line-height:1.4}.ipyannote-trait-inspector h3 code{font:650 1em ui-monospace,monospace;background:none;padding:0;border:0}.ipyannote-trait-inspector small{font:13px ui-monospace,monospace;color:var(--muted, inherit)}.ipyannote-trait-inspector p{margin:6px 0}.ipyannote-trait-inspector .trait-live-value{position:relative;display:flex;align-items:center;gap:7px;white-space:nowrap;box-sizing:border-box;flex:none;max-width:55%;padding:6px 10px;background:var(--code, #80808012);border-radius:7px}.ipyannote-trait-inspector .trait-preview-wrapper{display:flex;align-items:center;align-self:stretch;min-width:0}.ipyannote-trait-inspector .trait-preview{display:block;overflow:hidden;text-overflow:ellipsis;font:13px/1.5 ui-monospace,monospace}.ipyannote-trait-inspector .trait-separator{flex:none;height:1.15em;margin:0 2px;border-left:1px solid currentColor;opacity:.28}.ipyannote-trait-inspector .trait-live-value strong{font-size:12px;color:var(--green, inherit)}.ipyannote-trait-inspector pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:12em;overflow:auto;font:13px/1.5 ui-monospace,monospace;color:inherit;margin:4px 0 0;padding:0;background:none;border:0}.ipyannote-trait-inspector pre.trait-full-value{position:absolute;z-index:4;right:0;top:calc(100% - 7px);margin:0;box-sizing:border-box;width:max-content;max-width:min(36rem,76vw);max-height:40vh;overflow:auto;overscroll-behavior:contain;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line, #8888);color:var(--ink, CanvasText);background:var(--bg, Canvas);border-radius:8px;box-shadow:0 6px 24px #0003}.ipyannote-trait-inspector pre.trait-full-value.above{top:auto;bottom:calc(100% - 7px)}.ipyannote-trait-inspector pre.trait-full-value[hidden]{display:none}.ipyannote-trait-inspector details{margin:8px 0;padding:0;border:0}.ipyannote-trait-inspector summary{font-size:13px;font-weight:500;cursor:pointer}.ipyannote-trait-inspector .trait-tip strong{margin-right:8px}.ipyannote-trait-inspector .trait-tip strong[role=img]{display:inline-block;width:1.4em;text-align:center;font-size:1.55em;font-weight:400;line-height:1.2;vertical-align:middle}.ipyannote-trait-inspector .trait-notebook{position:relative;display:flex;cursor:help}.ipyannote-trait-inspector .trait-tooltip{display:none;position:absolute;z-index:3;top:100%;right:-46px;box-sizing:border-box;width:min(230px,55vw);white-space:normal;padding:8px 10px;border-radius:6px;color:#fff;background:#25272b;font:13px/1.45 system-ui,sans-serif}.ipyannote-trait-inspector .trait-notebook:is(:hover,:focus) .trait-tooltip{display:block}.ipyannote-trait-inspector .trait-notebook svg{width:18px;height:20px;flex:none}.ipyannote-trait-inspector :is(input,select,textarea,button){box-sizing:border-box;max-width:100%;color:inherit;background:var(--code, #80808012);border:1px solid var(--muted, #838a90);padding:4px 6px;border-radius:5px;font:13px/1.5 ui-monospace,monospace}.ipyannote-trait-inspector select option{color:CanvasText;background:Canvas}.ipyannote-trait-inspector .trait-live-value :is(input,select){min-width:0;margin:0}.ipyannote-trait-inspector input[type=number]{width:8em;text-align:right}.ipyannote-trait-inspector input[type=checkbox]{width:18px;height:18px;cursor:pointer}.ipyannote-trait-inspector .trait-live-value.trait-colors{flex:0 1 auto;min-width:0;max-width:100%}.ipyannote-trait-inspector .trait-header:has(.trait-colors) h3{flex:none;max-width:100%}.ipyannote-trait-inspector .trait-palette{overflow-x:auto;text-overflow:clip}.ipyannote-trait-inspector .trait-palette label{display:inline;margin:0;font:inherit}.ipyannote-trait-inspector input[type=color]{width:32px;height:18px;vertical-align:middle;padding:0;cursor:pointer;border:0}.ipyannote-trait-inspector input[type=color]::-webkit-color-swatch-wrapper{padding:0}.ipyannote-trait-inspector input[type=color]::-webkit-color-swatch{border:0;border-radius:3px}.ipyannote-trait-inspector input[type=color]::-moz-color-swatch{border:0;border-radius:3px}.ipyannote-trait-inspector .trait-json textarea{display:block;width:100%;height:14em;resize:vertical;margin:8px 0}.ipyannote-trait-inspector .trait-json button{cursor:pointer;margin-right:8px}.ipyannote-trait-inspector .trait-json [role=alert]{color:light-dark(#ae2121,#ff9494)}@media (max-width: 540px){.ipyannote-trait-inspector .trait-header{flex-wrap:wrap}.ipyannote-trait-inspector .trait-live-value{max-width:100%;margin-left:auto}}\n",
+        "_dom_classes": [],
+        "_esm": "var $=new Map([[\"Mouse\",\"\"],[\"Keyboard\",\"\\u2328\\uFE0F\"],[\"Gamepad\",\"\\u{1F3AE}\"]]);function I(n,A=0){if(typeof n==\"string\")return n.length>160?n.slice(0,160)+\"\\u2026\":n;if(typeof n==\"number\")return Number.isFinite(n)?Number(n.toFixed(3)):String(n);if(Array.isArray(n)){if(A>=2)return`[${n.length} items]`;let m=n.slice(0,6).map(i=>I(i,A+1));return n.length>6&&m.push(`\\u2026 ${n.length-6} more`),m}if(n&&typeof n==\"object\"){let m=Object.entries(n);if(A>=2)return`{${m.length} entries}`;let i=Object.fromEntries(m.slice(0,6).map(([j,L])=>[j,I(L,A+1)]));return m.length>6&&(i[\"\\u2026\"]=`${m.length-6} more entries`),i}return n}function R(n){return n==null?\"None\":typeof n==\"boolean\"?n?\"True\":\"False\":JSON.stringify(I(n))}function F({model:n,el:A}){let m=document.createElement(\"div\");m.className=\"ipyannote-trait-inspector\";function i(e,c=\"\",l=\"\"){let o=document.createElement(e);return o.className=l,o.textContent=c,o}function j(e){let c=i(\"span\",\"\",\"trait-notebook\"),l=document.createElementNS(\"http://www.w3.org/2000/svg\",\"svg\");l.setAttribute(\"viewBox\",\"0 0 32 36\"),l.setAttribute(\"aria-hidden\",\"true\"),l.innerHTML='<path fill=\"#f37726\" d=\"M2 14C6 1 26 1 30 14C23 7 9 7 2 14M2 22C9 29 23 29 30 22C26 35 6 35 2 22\"/><g fill=\"#929292\"><circle cx=\"24\" cy=\"3\" r=\"2.5\"/><circle cx=\"5\" cy=\"5\" r=\"1.7\"/><circle cx=\"8\" cy=\"32\" r=\"3\"/></g>';let o=\"Changing this value only works in a live Jupyter notebook. \"+e;return c.tabIndex=0,c.setAttribute(\"role\",\"img\"),c.setAttribute(\"aria-label\",o),c.append(l,i(\"span\",o,\"trait-tooltip\")),c}function L(e,c){let l=i(\"pre\",\"\",\"trait-full-value\");l.tabIndex=0,l.setAttribute(\"aria-label\",\"Full value of \"+(e.title??e.name));let o=i(\"div\",\"\",\"trait-preview-wrapper\");o.append(c,l),o.tabIndex=0,o.setAttribute(\"aria-label\",\"Live value of \"+(e.title??e.name));let s=!1,g=()=>{if(e.editor?.kind!==\"colors\"&&!s&&c.scrollWidth<=c.clientWidth)return;let d=n.get(e.field);l.textContent=typeof d==\"string\"?d:JSON.stringify(d,null,2),l.classList.toggle(\"above\",o.getBoundingClientRect().bottom>window.innerHeight/2),l.hidden=!1},b=()=>{l.hidden=!0,l.textContent=\"\"};return b(),o.onmouseenter=g,o.onmouseleave=()=>{o.contains(document.activeElement)||b()},o.addEventListener(\"focusin\",d=>{d.target===o&&g()}),o.addEventListener(\"focusout\",d=>{o.contains(d.relatedTarget)||b()}),o.onkeydown=d=>{d.key===\"Escape\"&&(o.focus(),b())},{wrapper:o,update(d){e.editor?.kind!==\"colors\"&&(c.textContent=d),s=d.includes(\"\\u2026\")||/\\[\\d+ items\\]|\\{\\d+ entries\\}/.test(d),l.hidden||g()}}}function H(e,c,l,o){let s=e.editor;if(!s||e.read_only)return()=>{};let g=t=>n.get(\"rows\").find(a=>a.name===t)?.field,b=t=>n.get(g(t)??\"\"),d=(t,a)=>{let r=g(t);r&&n.set(r,a)},v=t=>{if(e.name===\"active_segment_id\"){let a=b(\"segments\")??[];d(\"segments\",a.map(r=>({...r,active:r.id===t})))}n.set(e.field,t),n.save_changes()},N=\"Edit \"+(e.title??e.name);if(s.kind===\"toggle\"||s.kind===\"number\"){let t=i(\"input\");t.setAttribute(\"aria-label\",N);let a=s.kind===\"toggle\";t.type=a?\"checkbox\":\"number\",a||(t.required=!0,t.step=\"any\",s.min!=null&&(t.min=String(s.min)),s.max!=null&&(t.max=String(s.max)),[\"Integer\",\"Int\",\"CInt\"].includes(e.type)&&(t.step=\"1\"));let r=()=>{a?t.checked=!!n.get(e.field):document.activeElement!==t&&(t.value=R(n.get(e.field)))};return t.onchange=()=>{t.reportValidity()&&v(a?t.checked:t.valueAsNumber)},t.onkeydown=f=>{!a&&f.key===\"Enter\"&&t.reportValidity()&&t.blur()},t.onblur=r,c.append(t),r}if(s.kind===\"choice\"){let t=i(\"select\");t.setAttribute(\"aria-label\",N),c.append(t);let a=[],r=()=>{let p=s.source&&b(s.source);s.source===\"labels\"?a=[null,...Object.keys(p??{})]:s.source===\"segments\"?a=[null,...(p??[]).map(h=>h.id)]:a=s.values??p??[],t.replaceChildren(...a.map(h=>i(\"option\",String(h??\"None\")))),t.selectedIndex=a.indexOf(n.get(e.field))};t.onchange=()=>v(a[t.selectedIndex]);let f=s.source&&g(s.source);return f&&(n.on(`change:${f}`,r),C.push(()=>n.off(`change:${f}`,r))),r}if(s.kind===\"colors\")return o.classList.add(\"trait-palette\"),()=>{let t=n.get(e.field);o.replaceChildren(\"{\"),Object.entries(t).forEach(([a,r],f)=>{f&&o.append(\", \");let p=i(\"label\",JSON.stringify(a)+\": \"),h=i(\"input\");h.type=\"color\",h.setAttribute(\"aria-label\",\"Edit color for \"+a),h.value=r,h.onchange=()=>v({...t,[a]:h.value}),p.append(h),o.append(p)}),o.append(\"}\")};let y=i(\"details\",\"\",\"trait-json\"),k=i(\"textarea\");k.setAttribute(\"aria-label\",N),k.spellcheck=!1;let E=i(\"p\");E.setAttribute(\"role\",\"alert\");let u=i(\"button\",\"Apply\"),x=i(\"button\",\"Cancel\");u.type=x.type=\"button\",y.append(i(\"summary\",\"Edit JSON\"),k,u,x,E),l.append(y);let w;return y.ontoggle=()=>{y.open&&(w=n.get(e.field),k.value=JSON.stringify(w,null,2),E.textContent=\"\")},x.onclick=()=>{y.open=!1},u.onclick=()=>{try{if(w!==n.get(e.field))throw Error(\"The widget changed. Close and reopen the editor to see its latest value.\");let t=JSON.parse(k.value),a=r=>typeof r==\"number\"&&Number.isFinite(r);if(e.name===\"time_series\"){if(!t||Array.isArray(t)||typeof t!=\"object\"||!Object.keys(t).length||!Object.values(t).every(r=>Array.isArray(r)&&r.length&&r.every(f=>f===null||a(f)&&f>=0&&f<=1)))throw Error(\"Use named arrays of scores from 0 to 1, with null for missing samples.\")}else if(Array.isArray(t))if(e.name===\"allowed_speed_rates\"){if(!t.includes(b(\"playback_rate\"))||!t.every(r=>a(r)&&r>0&&r<=4))throw Error(\"Use positive speeds up to 4 and include the current speed.\")}else if(e.name===\"markers\")t.forEach((r,f)=>{if(!r||!a(r.time)||r.time<0||r.time>(s.max??1/0))throw Error(\"Use marker times within the recording.\");if(r.id??=\"marker-\"+f,r.color??=\"#e11d48\",r.label??=\"\",![r.id,r.color,r.label].every(p=>typeof p==\"string\"))throw Error(\"Use strings for id, color and label.\")});else{let r=e.name===\"segments\",f=new Set;t.forEach((p,h)=>{if(!p||!a(p.start)||!a(p.end)||p.start<0||p.end<=p.start||p.end>(s.max??1/0))throw Error(\"Use increasing start and end times within the recording.\");if(r){if(p.id??=\"segment-\"+h,typeof p.id!=\"string\"||f.has(p.id)||typeof p.label!=\"string\")throw Error(\"Each segment needs a unique string id and a label.\");f.add(p.id),p.active=p.id===b(\"active_segment_id\")}else if(typeof p.text!=\"string\"||typeof p.speaker!=\"string\")throw Error(\"Include text and speaker strings for each transcript entry.\")}),r&&!f.has(b(\"active_segment_id\"))&&d(\"active_segment_id\",null)}else throw Error(\"Enter a JSON array.\");v(t),y.open=!1}catch(t){E.textContent=String(t)}},()=>{}}let C=[];function O(e,c,l){c.split(/<kbd>([^<>]+)<\\/kbd>/g).forEach((o,s)=>{if(s%2===0){e.append(o);return}let g=i(\"kbd\",o);l===\"Gamepad\"&&(o===\"left stick\"||o===\"right stick\")&&(g.title=o,g.setAttribute(\"role\",\"img\"),g.setAttribute(\"aria-label\",o),g.className=o===\"left stick\"?\"stick-left\":\"stick-right\",g.replaceChildren(i(\"span\",\"\\u{1F579}\\uFE0F\"),i(\"span\",\"\\u{1F579}\\uFE0F\"))),e.append(g)})}function _(){C.forEach(e=>e()),C=[],m.replaceChildren();for(let e of n.get(\"rows\")){let c=i(\"section\");c.dataset.trait=e.name;let l=i(\"h3\");l.append(i(\"code\",e.title??e.name),i(\"small\",e.type));let o=i(\"div\",\"\",\"trait-header\"),s=i(\"div\",\"\",\"trait-live-value\"),g=i(\"span\",\"\",\"trait-preview\");s.append(i(\"strong\",\"Live value\")),!e.editor&&e.availability&&s.append(j(e.availability));let b=i(\"span\",\"\",\"trait-separator\");b.setAttribute(\"aria-hidden\",\"true\"),s.append(b),e.editor?.kind===\"colors\"&&s.classList.add(\"trait-colors\");let d=!e.editor||[\"json\",\"colors\",\"toggle\"].includes(e.editor.kind)?L(e,g):null;d&&s.append(d.wrapper),o.append(l,s),c.append(o),e.description&&c.append(i(\"p\",e.description));let v=e.example?i(\"details\"):null;v&&(v.append(i(\"summary\",\"Example value\"),i(\"pre\",e.example)),c.append(v));for(let[u,x]of Object.entries(e.interactions??{})){let w=i(\"p\",\"\",\"trait-tip\");u===\"Gamepad\"&&w.classList.add(\"trait-gamepad\");let t=$.get(u),a=i(\"strong\",t??u);if(t!==void 0&&(a.title=u,a.setAttribute(\"role\",\"img\"),a.setAttribute(\"aria-label\",u)),w.append(a),x.includes(`\n`)){let r=i(\"span\",\"\",\"trait-bindings\");for(let f of x.split(`\n`)){let[p,h]=f.split(\" \\u2014 \"),[J,M]=p.split(\" + \"),S=i(\"span\",\"\",\"shortcut-row\"),T=i(\"span\"),z=i(\"span\");O(T,J,u),M&&O(z,\"+ \"+M,u),S.append(T,z,i(\"span\",h)),r.append(S)}w.append(r)}else O(w,x,u);c.append(w)}let N=H(e,s,c,g);m.append(c);let y=0,k=()=>{let u=n.get(e.field),x=R(u);if(d?.update(x),N(),v){let w=u==null||u===\"\"||x===\"[]\"||x===\"{}\";v.hidden=!w&&!x.includes(\"\\u2026\")}},E=()=>{y||(y=requestAnimationFrame(()=>{y=0,k()}))};k(),n.on(`change:${e.field}`,E),C.push(()=>{n.off(`change:${e.field}`,E),y&&cancelAnimationFrame(y)})}}return _(),n.on(\"change:rows\",_),A.append(m),()=>{C.forEach(e=>e()),n.off(\"change:rows\",_),m.remove()}}var B={render:F};export{B as default};\n",
+        "_links": [
+          "IPY_MODEL_1182b7568b354c3b8a1824393b74c9ca",
+          "IPY_MODEL_77e81b9a96d743b0808af606edfd2e79",
+          "IPY_MODEL_f8f39ba8b2df41c582e69055b35a8ba3",
+          "IPY_MODEL_6fde9fca905f480fac50613b57ecd80f"
+        ],
+        "_model_module": "anywidget",
+        "_model_module_version": "~0.11.*",
+        "_model_name": "AnyModel",
+        "_view_count": null,
+        "_view_module": "anywidget",
+        "_view_module_version": "~0.11.*",
+        "_view_name": "AnyView",
+        "layout": "IPY_MODEL_9088ffb112c1413e8241760cb3a838f3",
+        "rows": [
+          {
+            "name": "current_time",
+            "field": "value_0",
+            "type": "Float",
+            "description": "Playhead position in seconds. Read the current position or assign a value to seek linked views.",
+            "editor": {
+              "kind": "number",
+              "min": 0,
+              "max": 30
+            },
+            "interactions": {
+              "In this demo": "The playhead follows the selected turn. This transcript has no audio attached.",
+              "Mouse": "Click a turn to move to its start time."
+            },
+            "example": "12.5",
+            "availability": "",
+            "read_only": false,
+            "title": "widget.current_time"
+          },
+          {
+            "name": "height",
+            "field": "value_1",
+            "type": "Unicode",
+            "description": "Transcript viewport height as a CSS size, such as \"220px\". Set before displaying the widget; changing it does not rebuild an existing browser view.",
+            "editor": null,
+            "interactions": {},
+            "example": "\"220px\"",
+            "availability": "Set before display and rerun the cell.",
+            "read_only": false,
+            "title": "widget.height"
+          },
+          {
+            "name": "labels",
+            "field": "value_2",
+            "type": "Dict",
+            "description": "Mapping from label names to CSS colors. This trait holds a dictionary, not the Labels widget accepted by constructors.",
+            "editor": {
+              "kind": "colors"
+            },
+            "interactions": {},
+            "example": "{\"SPEAKER_00\": \"#008b61\"}",
+            "availability": "",
+            "read_only": false,
+            "title": "widget.labels"
+          },
+          {
+            "name": "transcript",
+            "field": "value_3",
+            "type": "List",
+            "description": "Timed transcript entries with start, end, speaker, and text. Times are in seconds. Replace the list to update the transcript.",
+            "editor": {
+              "kind": "json",
+              "max": 30
+            },
+            "interactions": {},
+            "example": "[{\"start\": 1.0, \"end\": 1.4, \"speaker\": \"SPEAKER_00\", \"text\": \"Hello\"}]",
+            "availability": "",
+            "read_only": false,
+            "title": "widget.transcript"
+          }
+        ],
+        "tabbable": null,
+        "tooltip": null,
+        "value_0": 0.0,
+        "value_1": "220px",
+        "value_2": {},
+        "value_3": [
+          {
+            "start": 0.125,
+            "end": 3.225,
+            "speaker": "SPEAKER_00",
+            "text": "So picture like a typical Tuesday morning meeting, right?"
+          },
+          {
+            "start": 3.385,
+            "end": 4.725,
+            "speaker": "SPEAKER_01",
+            "text": "Oh yeah, coffee cubs everywhere."
+          },
+          {
+            "start": 4.805,
+            "end": 9.465,
+            "speaker": "SPEAKER_00",
+            "text": "Exactly. You've got um maybe four people in a room and two on a video call,"
+          },
+          {
+            "start": 9.845,
+            "end": 13.165,
+            "speaker": "SPEAKER_00",
+            "text": "someone is pitching an idea, and then someone else interrupts to agree."
+          },
+          {
+            "start": 13.165,
+            "end": 14.105,
+            "speaker": "SPEAKER_01",
+            "text": "Or just talks right over them."
+          },
+          {
+            "start": 14.105,
+            "end": 18.665,
+            "speaker": "SPEAKER_00",
+            "text": "Right. And the third person clears their throat and suddenly everyone is laughing over each other."
+          },
+          {
+            "start": 19.125,
+            "end": 22.185,
+            "speaker": "SPEAKER_00",
+            "text": "For you, as a human in that room, following that conversation is"
+          },
+          {
+            "start": 22.565,
+            "end": 24.785,
+            "speaker": "SPEAKER_00",
+            "text": "you know, it's effortless. You know exactly who is who."
+          },
+          {
+            "start": 24.925,
+            "end": 26.605,
+            "speaker": "SPEAKER_01",
+            "text": "Yeah. We just filter it out automatically."
+          },
+          {
+            "start": 26.825,
+            "end": 27.105,
+            "speaker": "SPEAKER_00",
+            "text": "Right."
+          },
+          {
+            "start": 28.025,
+            "end": 29.165,
+            "speaker": "SPEAKER_00",
+            "text": "But for an AI,"
+          },
+          {
+            "start": 29.565,
+            "end": 30.0,
+            "speaker": "SPEAKER_00",
+            "text": "that chaotic"
+          }
+        ]
+      }
+    },
+    "1182b7568b354c3b8a1824393b74c9ca": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_b4f149800e4442a6949815296728eb96",
+          "current_time"
+        ],
+        "target": [
+          "IPY_MODEL_8e82f29119f9480ab5a4de3724f85921",
+          "value_0"
+        ]
+      }
+    },
+    "b4f149800e4442a6949815296728eb96": {
+      "model_name": "AnyModel",
+      "model_module": "anywidget",
+      "model_module_version": "~0.11.*",
+      "state": {
+        "_anywidget_id": "ipyannote.blocks.vtranscript.VTranscript",
+        "_css": ".ipyannote-transcript .transcript-segment{background-color:var(--speaker-color);color:var(--speaker-text-color)}.ipyannote-transcript .transcript-segment.future{background-color:color-mix(in srgb,var(--speaker-color) 25%,transparent);color:inherit}.ipyannote-transcript .transcript-segment.active{font-weight:700;outline:2px solid currentColor;outline-offset:-2px}\n",
+        "_dom_classes": [],
+        "_esm": "var u=n=>{let s=/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.exec(n);if(!s)return null;let t=s[1];return t.length===3&&(t=t.split(\"\").map(o=>o+o).join(\"\")),\"#\"+t},g=n=>{let s=u(n);if(!s)return!1;let t=parseInt(s.slice(1),16),o=t>>16&255,c=t>>8&255,d=t&255;return .2126*o+.7152*c+.0722*d>128};function h({model:n,el:s}){let t=document.createElement(\"div\");t.tabIndex=-1;let o=n.get(\"height\");t.style.height=o,t.style.overflowY=\"auto\";function c(){let a={...n.get(\"labels\")},f=n.get(\"transcript\");for(;t.firstChild;)t.removeChild(t.firstChild);f.forEach(r=>{let e=document.createElement(\"div\");e.textContent=r.text,e.classList.add(\"transcript-segment\"),e.setAttribute(\"data-start\",r.start.toString()),e.setAttribute(\"data-end\",r.end.toString());let i=r.speaker,p=a[i]?a[i]:\"#ffffff\";e.style.setProperty(\"--speaker-color\",p),e.style.setProperty(\"--speaker-text-color\",g(p)?\"#000000\":\"#ffffff\"),t.appendChild(e),e.addEventListener(\"click\",()=>{n.set(\"current_time\",r.start),n.save_changes()})})}let d;function l(){let a=n.get(\"current_time\"),f=t.querySelectorAll(\"div\"),r;if(f.forEach(e=>{let i=parseFloat(e.getAttribute(\"data-start\")||\"0\"),p=parseFloat(e.getAttribute(\"data-end\")||\"0\");e.classList.toggle(\"future\",a<i),a>=i&&a<p?(e.classList.add(\"active\"),r??=e):e.classList.remove(\"active\")}),r&&r!==d){let e=r.getBoundingClientRect(),i=t.getBoundingClientRect();t.scrollBy({top:e.top-i.top+(e.height-i.height)/2,behavior:\"smooth\"})}d=r}return n.on(\"change:transcript\",()=>{c(),l()}),n.on(\"change:labels\",()=>{c(),l()}),c(),n.on(\"change:current_time\",l),s.classList.add(\"ipyannote\",\"ipyannote-transcript\"),s.appendChild(t),l(),()=>{}}var C={render:h};export{C as default};\n",
+        "_model_module": "anywidget",
+        "_model_module_version": "~0.11.*",
+        "_model_name": "AnyModel",
+        "_view_count": null,
+        "_view_module": "anywidget",
+        "_view_module_version": "~0.11.*",
+        "_view_name": "AnyView",
+        "current_time": 0.0,
+        "height": "220px",
+        "labels": {},
+        "layout": "IPY_MODEL_cc32df4b4e474aedbf2a438b01453617",
+        "tabbable": null,
+        "tooltip": null,
+        "transcript": [
+          {
+            "start": 0.125,
+            "end": 3.225,
+            "speaker": "SPEAKER_00",
+            "text": "So picture like a typical Tuesday morning meeting, right?"
+          },
+          {
+            "start": 3.385,
+            "end": 4.725,
+            "speaker": "SPEAKER_01",
+            "text": "Oh yeah, coffee cubs everywhere."
+          },
+          {
+            "start": 4.805,
+            "end": 9.465,
+            "speaker": "SPEAKER_00",
+            "text": "Exactly. You've got um maybe four people in a room and two on a video call,"
+          },
+          {
+            "start": 9.845,
+            "end": 13.165,
+            "speaker": "SPEAKER_00",
+            "text": "someone is pitching an idea, and then someone else interrupts to agree."
+          },
+          {
+            "start": 13.165,
+            "end": 14.105,
+            "speaker": "SPEAKER_01",
+            "text": "Or just talks right over them."
+          },
+          {
+            "start": 14.105,
+            "end": 18.665,
+            "speaker": "SPEAKER_00",
+            "text": "Right. And the third person clears their throat and suddenly everyone is laughing over each other."
+          },
+          {
+            "start": 19.125,
+            "end": 22.185,
+            "speaker": "SPEAKER_00",
+            "text": "For you, as a human in that room, following that conversation is"
+          },
+          {
+            "start": 22.565,
+            "end": 24.785,
+            "speaker": "SPEAKER_00",
+            "text": "you know, it's effortless. You know exactly who is who."
+          },
+          {
+            "start": 24.925,
+            "end": 26.605,
+            "speaker": "SPEAKER_01",
+            "text": "Yeah. We just filter it out automatically."
+          },
+          {
+            "start": 26.825,
+            "end": 27.105,
+            "speaker": "SPEAKER_00",
+            "text": "Right."
+          },
+          {
+            "start": 28.025,
+            "end": 29.165,
+            "speaker": "SPEAKER_00",
+            "text": "But for an AI,"
+          },
+          {
+            "start": 29.565,
+            "end": 30.0,
+            "speaker": "SPEAKER_00",
+            "text": "that chaotic"
+          }
+        ]
+      }
+    },
+    "cc32df4b4e474aedbf2a438b01453617": {
+      "model_name": "LayoutModel",
+      "model_module": "@jupyter-widgets/base",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/base",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LayoutModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/base",
+        "_view_module_version": "2.0.0",
+        "_view_name": "LayoutView",
+        "align_content": null,
+        "align_items": null,
+        "align_self": null,
+        "border_bottom": null,
+        "border_left": null,
+        "border_right": null,
+        "border_top": null,
+        "bottom": null,
+        "display": null,
+        "flex": null,
+        "flex_flow": null,
+        "grid_area": null,
+        "grid_auto_columns": null,
+        "grid_auto_flow": null,
+        "grid_auto_rows": null,
+        "grid_column": null,
+        "grid_gap": null,
+        "grid_row": null,
+        "grid_template_areas": null,
+        "grid_template_columns": null,
+        "grid_template_rows": null,
+        "height": null,
+        "justify_content": null,
+        "justify_items": null,
+        "left": null,
+        "margin": null,
+        "max_height": null,
+        "max_width": null,
+        "min_height": null,
+        "min_width": null,
+        "object_fit": null,
+        "object_position": null,
+        "order": null,
+        "overflow": null,
+        "padding": null,
+        "right": null,
+        "top": null,
+        "visibility": null,
+        "width": null
+      }
+    },
+    "77e81b9a96d743b0808af606edfd2e79": {
+      "model_name": "DirectionalLinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "DirectionalLinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_b4f149800e4442a6949815296728eb96",
+          "height"
+        ],
+        "target": [
+          "IPY_MODEL_8e82f29119f9480ab5a4de3724f85921",
+          "value_1"
+        ]
+      }
+    },
+    "f8f39ba8b2df41c582e69055b35a8ba3": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_b4f149800e4442a6949815296728eb96",
+          "labels"
+        ],
+        "target": [
+          "IPY_MODEL_8e82f29119f9480ab5a4de3724f85921",
+          "value_2"
+        ]
+      }
+    },
+    "6fde9fca905f480fac50613b57ecd80f": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_b4f149800e4442a6949815296728eb96",
+          "transcript"
+        ],
+        "target": [
+          "IPY_MODEL_8e82f29119f9480ab5a4de3724f85921",
+          "value_3"
+        ]
+      }
+    },
+    "9088ffb112c1413e8241760cb3a838f3": {
+      "model_name": "LayoutModel",
+      "model_module": "@jupyter-widgets/base",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/base",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LayoutModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/base",
+        "_view_module_version": "2.0.0",
+        "_view_name": "LayoutView",
+        "align_content": null,
+        "align_items": null,
+        "align_self": null,
+        "border_bottom": null,
+        "border_left": null,
+        "border_right": null,
+        "border_top": null,
+        "bottom": null,
+        "display": null,
+        "flex": null,
+        "flex_flow": null,
+        "grid_area": null,
+        "grid_auto_columns": null,
+        "grid_auto_flow": null,
+        "grid_auto_rows": null,
+        "grid_column": null,
+        "grid_gap": null,
+        "grid_row": null,
+        "grid_template_areas": null,
+        "grid_template_columns": null,
+        "grid_template_rows": null,
+        "height": null,
+        "justify_content": null,
+        "justify_items": null,
+        "left": null,
+        "margin": null,
+        "max_height": null,
+        "max_width": null,
+        "min_height": null,
+        "min_width": null,
+        "object_fit": null,
+        "object_position": null,
+        "order": null,
+        "overflow": null,
+        "padding": null,
+        "right": null,
+        "top": null,
+        "visibility": null,
+        "width": null
+      }
+    },
+    "a1216d8c9a084ee19401decaa8747873": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_5dcc3ac27d0f4c898c8d71e2ba555434",
+          "labels"
+        ],
+        "target": [
+          "IPY_MODEL_b4f149800e4442a6949815296728eb96",
+          "labels"
+        ]
+      }
+    }
+  }
+}
+</script>
+
+</body></html>

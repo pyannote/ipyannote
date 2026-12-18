@@ -1,0 +1,999 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>One row per speaker</title></head><body style="margin:0">
+
+<!-- Load require.js. Delete this if your page already loads require.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js" crossorigin="anonymous"></script>
+
+<script type="application/vnd.jupyter.widget-state+json">
+{
+  "version_major": 2,
+  "version_minor": 0,
+  "state": {
+    "a6446865b2434a04b18120266fc16af7": {
+      "model_name": "VBoxModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_dom_classes": [],
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "VBoxModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": "VBoxView",
+        "box_style": "",
+        "children": [
+          "IPY_MODEL_a33fadd61a0049c2a8db17e046cb0b05",
+          "IPY_MODEL_bcebe981e87a444683ba9fe0304e598e"
+        ],
+        "layout": "IPY_MODEL_833563b5b3e54be29b0e463d1ee8650a",
+        "tabbable": null,
+        "tooltip": null
+      }
+    },
+    "a33fadd61a0049c2a8db17e046cb0b05": {
+      "model_name": "AnyModel",
+      "model_module": "anywidget",
+      "model_module_version": "~0.11.*",
+      "state": {
+        "_anywidget_id": "ipyannote.blocks.htranscript.HTranscript",
+        "_css": ".ipyannote-transcript .transcript-segment{background-color:var(--speaker-color);color:var(--speaker-text-color)}.ipyannote-transcript .transcript-segment.future{background-color:color-mix(in srgb,var(--speaker-color) 25%,transparent);color:inherit}.ipyannote-transcript .transcript-segment.active{font-weight:700;outline:2px solid currentColor;outline-offset:-2px}.horizontal-displayer{display:flex;gap:10px;position:relative}.horizontal-displayer .transcript-segment{display:flex;align-items:center;padding:5px;font-family:monospace}.horizontal-displayer .transcript-segment:hover{cursor:pointer}.horizontal-displayer .transcript-segment.deletion{border-top:10px solid rgb(255,170,0)}.horizontal-displayer .transcript-segment.hypothesis.deletion{visibility:hidden}.horizontal-displayer .transcript-segment.insertion{border-top:10px solid rgb(170,0,255)}.horizontal-displayer .transcript-segment.reference.insertion{visibility:hidden}.horizontal-displayer .transcript-segment.substitution{border-top:10px solid rgb(255,0,0)}\n",
+        "_dom_classes": [],
+        "_esm": "var x=e=>{let i=/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.exec(e);if(!i)return null;let t=i[1];return t.length===3&&(t=t.split(\"\").map(o=>o+o).join(\"\")),\"#\"+t},b=e=>{let i=x(e);if(!i)return!1;let t=parseInt(i.slice(1),16),o=t>>16&255,u=t>>8&255,h=t&255;return .2126*o+.7152*u+.0722*h>128};function _({model:e,el:i}){let t=document.createElement(\"div\");t.tabIndex=-1,t.classList.add(\"horizontal-displayer\"),t.style.height=\"50px\",t.style.width=e.get(\"width\"),t.style.overflowX=\"auto\",t.addEventListener(\"scroll\",()=>{e.set(\"scroll_left\",t.scrollLeft),e.save_changes()});function o(){let r={...e.get(\"labels\")},l=e.get(\"transcript\");for(;t.firstChild;)t.removeChild(t.firstChild);l.forEach(s=>{let n=document.createElement(\"div\");n.textContent=s.text,n.style.whiteSpace=\"nowrap\",n.setAttribute(\"data-start\",s.start.toString()),n.setAttribute(\"data-end\",s.end.toString()),n.classList.add(\"transcript-segment\"),n.classList.add(`${s.source}`),n.classList.add(`${s.status}`);let d=s.speaker,p=r[d]?r[d]:\"#ffffff\";n.style.setProperty(\"--speaker-color\",p),n.style.setProperty(\"--speaker-text-color\",b(p)?\"#000000\":\"#ffffff\"),t.appendChild(n),n.addEventListener(\"click\",()=>{e.set(\"current_time\",s.start),e.save_changes()})})}function u(r,l){let n=r.offsetLeft+r.offsetWidth/2-l.clientWidth/2;l.scrollTo({left:n,behavior:\"auto\"})}function h(){t.scrollTo({left:e.get(\"scroll_left\")})}let c=null;function f(){let r=e.get(\"current_time\"),l=t.querySelectorAll(\"div\"),s=null,n=null,d=1/0;l.forEach(a=>{let g=parseFloat(a.getAttribute(\"data-start\")||\"0\"),m=parseFloat(a.getAttribute(\"data-end\")||\"0\"),y=Math.max(g-r,r-m,0);y<d&&(d=y,n=a),a.classList.toggle(\"future\",r<g),r>=g&&r<m?(a.classList.add(\"active\"),s=a):a.classList.remove(\"active\")});let p=s??n;p!==c&&(c=p,c&&u(c,t))}return e.on(\"change:transcript\",()=>{o(),f()}),e.on(\"change:labels\",()=>{o(),f()}),o(),e.on(\"change:current_time\",f),e.on(\"change:scroll_left\",h),e.on(\"change:width\",()=>{t.style.width=e.get(\"width\")}),i.classList.add(\"ipyannote\",\"ipyannote-transcript\"),i.appendChild(t),f(),()=>{}}var z={render:_};export{z as default};\n",
+        "_model_module": "anywidget",
+        "_model_module_version": "~0.11.*",
+        "_model_name": "AnyModel",
+        "_view_count": null,
+        "_view_module": "anywidget",
+        "_view_module_version": "~0.11.*",
+        "_view_name": "AnyView",
+        "current_time": 0.0,
+        "labels": {},
+        "layout": "IPY_MODEL_d570d550db474ca3a000d2b1e9310997",
+        "scroll_left": 0.0,
+        "tabbable": null,
+        "tooltip": null,
+        "transcript": [
+          {
+            "start": 0.125,
+            "end": 0.205,
+            "speaker": "SPEAKER_00",
+            "text": "So"
+          },
+          {
+            "start": 0.365,
+            "end": 0.605,
+            "speaker": "SPEAKER_00",
+            "text": "picture"
+          },
+          {
+            "start": 0.765,
+            "end": 0.925,
+            "speaker": "SPEAKER_00",
+            "text": "like"
+          },
+          {
+            "start": 0.925,
+            "end": 1.085,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 1.085,
+            "end": 1.485,
+            "speaker": "SPEAKER_00",
+            "text": "typical"
+          },
+          {
+            "start": 1.485,
+            "end": 1.885,
+            "speaker": "SPEAKER_00",
+            "text": "Tuesday"
+          },
+          {
+            "start": 2.045,
+            "end": 2.365,
+            "speaker": "SPEAKER_00",
+            "text": "morning"
+          },
+          {
+            "start": 2.365,
+            "end": 2.765,
+            "speaker": "SPEAKER_00",
+            "text": "meeting,"
+          },
+          {
+            "start": 3.005,
+            "end": 3.245,
+            "speaker": "SPEAKER_00",
+            "text": "right?"
+          },
+          {
+            "start": 4.865,
+            "end": 5.505,
+            "speaker": "SPEAKER_00",
+            "text": "Exactly."
+          },
+          {
+            "start": 5.745,
+            "end": 6.145,
+            "speaker": "SPEAKER_00",
+            "text": "You've"
+          },
+          {
+            "start": 6.145,
+            "end": 6.305,
+            "speaker": "SPEAKER_00",
+            "text": "got"
+          },
+          {
+            "start": 6.385,
+            "end": 6.625,
+            "speaker": "SPEAKER_00",
+            "text": "um"
+          },
+          {
+            "start": 6.705,
+            "end": 7.105,
+            "speaker": "SPEAKER_00",
+            "text": "maybe"
+          },
+          {
+            "start": 7.105,
+            "end": 7.425,
+            "speaker": "SPEAKER_00",
+            "text": "four"
+          },
+          {
+            "start": 7.425,
+            "end": 7.585,
+            "speaker": "SPEAKER_00",
+            "text": "people"
+          },
+          {
+            "start": 7.585,
+            "end": 7.745,
+            "speaker": "SPEAKER_00",
+            "text": "in"
+          },
+          {
+            "start": 7.745,
+            "end": 7.825,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 7.825,
+            "end": 7.985,
+            "speaker": "SPEAKER_00",
+            "text": "room"
+          },
+          {
+            "start": 8.145,
+            "end": 8.305,
+            "speaker": "SPEAKER_00",
+            "text": "and"
+          },
+          {
+            "start": 8.305,
+            "end": 8.545,
+            "speaker": "SPEAKER_00",
+            "text": "two"
+          },
+          {
+            "start": 8.545,
+            "end": 8.705,
+            "speaker": "SPEAKER_00",
+            "text": "on"
+          },
+          {
+            "start": 8.705,
+            "end": 8.865,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 8.865,
+            "end": 9.105,
+            "speaker": "SPEAKER_00",
+            "text": "video"
+          },
+          {
+            "start": 9.105,
+            "end": 9.505,
+            "speaker": "SPEAKER_00",
+            "text": "call,"
+          },
+          {
+            "start": 9.765,
+            "end": 10.005,
+            "speaker": "SPEAKER_00",
+            "text": "someone"
+          },
+          {
+            "start": 10.005,
+            "end": 10.165,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 10.165,
+            "end": 10.565,
+            "speaker": "SPEAKER_00",
+            "text": "pitching"
+          },
+          {
+            "start": 10.565,
+            "end": 10.725,
+            "speaker": "SPEAKER_00",
+            "text": "an"
+          },
+          {
+            "start": 10.725,
+            "end": 11.125,
+            "speaker": "SPEAKER_00",
+            "text": "idea,"
+          },
+          {
+            "start": 11.205,
+            "end": 11.365,
+            "speaker": "SPEAKER_00",
+            "text": "and"
+          },
+          {
+            "start": 11.365,
+            "end": 11.525,
+            "speaker": "SPEAKER_00",
+            "text": "then"
+          },
+          {
+            "start": 11.525,
+            "end": 11.765,
+            "speaker": "SPEAKER_00",
+            "text": "someone"
+          },
+          {
+            "start": 11.765,
+            "end": 12.005,
+            "speaker": "SPEAKER_00",
+            "text": "else"
+          },
+          {
+            "start": 12.005,
+            "end": 12.565,
+            "speaker": "SPEAKER_00",
+            "text": "interrupts"
+          },
+          {
+            "start": 12.565,
+            "end": 12.725,
+            "speaker": "SPEAKER_00",
+            "text": "to"
+          },
+          {
+            "start": 12.725,
+            "end": 13.285,
+            "speaker": "SPEAKER_00",
+            "text": "agree."
+          },
+          {
+            "start": 14.185,
+            "end": 14.585,
+            "speaker": "SPEAKER_00",
+            "text": "Right."
+          },
+          {
+            "start": 14.745,
+            "end": 14.825,
+            "speaker": "SPEAKER_00",
+            "text": "And"
+          },
+          {
+            "start": 15.065,
+            "end": 15.225,
+            "speaker": "SPEAKER_00",
+            "text": "the"
+          },
+          {
+            "start": 15.225,
+            "end": 15.385,
+            "speaker": "SPEAKER_00",
+            "text": "third"
+          },
+          {
+            "start": 15.545,
+            "end": 15.785,
+            "speaker": "SPEAKER_00",
+            "text": "person"
+          },
+          {
+            "start": 15.785,
+            "end": 16.025,
+            "speaker": "SPEAKER_00",
+            "text": "clears"
+          },
+          {
+            "start": 16.185,
+            "end": 16.345,
+            "speaker": "SPEAKER_00",
+            "text": "their"
+          },
+          {
+            "start": 16.345,
+            "end": 16.585,
+            "speaker": "SPEAKER_00",
+            "text": "throat"
+          },
+          {
+            "start": 16.665,
+            "end": 16.825,
+            "speaker": "SPEAKER_00",
+            "text": "and"
+          },
+          {
+            "start": 16.825,
+            "end": 17.225,
+            "speaker": "SPEAKER_00",
+            "text": "suddenly"
+          },
+          {
+            "start": 17.225,
+            "end": 17.465,
+            "speaker": "SPEAKER_00",
+            "text": "everyone"
+          },
+          {
+            "start": 17.465,
+            "end": 17.625,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 17.625,
+            "end": 18.105,
+            "speaker": "SPEAKER_00",
+            "text": "laughing"
+          },
+          {
+            "start": 18.105,
+            "end": 18.265,
+            "speaker": "SPEAKER_00",
+            "text": "over"
+          },
+          {
+            "start": 18.265,
+            "end": 18.505,
+            "speaker": "SPEAKER_00",
+            "text": "each"
+          },
+          {
+            "start": 18.505,
+            "end": 18.665,
+            "speaker": "SPEAKER_00",
+            "text": "other."
+          },
+          {
+            "start": 19.085,
+            "end": 19.405,
+            "speaker": "SPEAKER_00",
+            "text": "For"
+          },
+          {
+            "start": 19.405,
+            "end": 19.485,
+            "speaker": "SPEAKER_00",
+            "text": "you,"
+          },
+          {
+            "start": 19.645,
+            "end": 19.805,
+            "speaker": "SPEAKER_00",
+            "text": "as"
+          },
+          {
+            "start": 19.805,
+            "end": 19.885,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 19.885,
+            "end": 20.125,
+            "speaker": "SPEAKER_00",
+            "text": "human"
+          },
+          {
+            "start": 20.205,
+            "end": 20.365,
+            "speaker": "SPEAKER_00",
+            "text": "in"
+          },
+          {
+            "start": 20.365,
+            "end": 20.525,
+            "speaker": "SPEAKER_00",
+            "text": "that"
+          },
+          {
+            "start": 20.525,
+            "end": 20.765,
+            "speaker": "SPEAKER_00",
+            "text": "room,"
+          },
+          {
+            "start": 20.925,
+            "end": 21.325,
+            "speaker": "SPEAKER_00",
+            "text": "following"
+          },
+          {
+            "start": 21.325,
+            "end": 21.485,
+            "speaker": "SPEAKER_00",
+            "text": "that"
+          },
+          {
+            "start": 21.485,
+            "end": 22.045,
+            "speaker": "SPEAKER_00",
+            "text": "conversation"
+          },
+          {
+            "start": 21.965,
+            "end": 22.205,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 22.385,
+            "end": 22.545,
+            "speaker": "SPEAKER_00",
+            "text": "you"
+          },
+          {
+            "start": 22.545,
+            "end": 22.625,
+            "speaker": "SPEAKER_00",
+            "text": "know,"
+          },
+          {
+            "start": 22.705,
+            "end": 22.945,
+            "speaker": "SPEAKER_00",
+            "text": "it's"
+          },
+          {
+            "start": 22.945,
+            "end": 23.345,
+            "speaker": "SPEAKER_00",
+            "text": "effortless."
+          },
+          {
+            "start": 23.425,
+            "end": 23.585,
+            "speaker": "SPEAKER_00",
+            "text": "You"
+          },
+          {
+            "start": 23.585,
+            "end": 23.745,
+            "speaker": "SPEAKER_00",
+            "text": "know"
+          },
+          {
+            "start": 23.745,
+            "end": 24.225,
+            "speaker": "SPEAKER_00",
+            "text": "exactly"
+          },
+          {
+            "start": 24.065,
+            "end": 24.305,
+            "speaker": "SPEAKER_00",
+            "text": "who"
+          },
+          {
+            "start": 24.305,
+            "end": 24.545,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 24.545,
+            "end": 24.705,
+            "speaker": "SPEAKER_00",
+            "text": "who."
+          },
+          {
+            "start": 26.785,
+            "end": 27.185,
+            "speaker": "SPEAKER_00",
+            "text": "Right."
+          },
+          {
+            "start": 27.985,
+            "end": 28.225,
+            "speaker": "SPEAKER_00",
+            "text": "But"
+          },
+          {
+            "start": 28.225,
+            "end": 28.385,
+            "speaker": "SPEAKER_00",
+            "text": "for"
+          },
+          {
+            "start": 28.385,
+            "end": 28.625,
+            "speaker": "SPEAKER_00",
+            "text": "an"
+          },
+          {
+            "start": 28.625,
+            "end": 29.105,
+            "speaker": "SPEAKER_00",
+            "text": "AI,"
+          },
+          {
+            "start": 29.465,
+            "end": 29.705,
+            "speaker": "SPEAKER_00",
+            "text": "that"
+          },
+          {
+            "start": 29.705,
+            "end": 30.0,
+            "speaker": "SPEAKER_00",
+            "text": "chaotic"
+          }
+        ],
+        "width": "100%"
+      }
+    },
+    "d570d550db474ca3a000d2b1e9310997": {
+      "model_name": "LayoutModel",
+      "model_module": "@jupyter-widgets/base",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/base",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LayoutModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/base",
+        "_view_module_version": "2.0.0",
+        "_view_name": "LayoutView",
+        "align_content": null,
+        "align_items": null,
+        "align_self": null,
+        "border_bottom": null,
+        "border_left": null,
+        "border_right": null,
+        "border_top": null,
+        "bottom": null,
+        "display": null,
+        "flex": null,
+        "flex_flow": null,
+        "grid_area": null,
+        "grid_auto_columns": null,
+        "grid_auto_flow": null,
+        "grid_auto_rows": null,
+        "grid_column": null,
+        "grid_gap": null,
+        "grid_row": null,
+        "grid_template_areas": null,
+        "grid_template_columns": null,
+        "grid_template_rows": null,
+        "height": null,
+        "justify_content": null,
+        "justify_items": null,
+        "left": null,
+        "margin": null,
+        "max_height": null,
+        "max_width": null,
+        "min_height": null,
+        "min_width": null,
+        "object_fit": null,
+        "object_position": null,
+        "order": null,
+        "overflow": null,
+        "padding": null,
+        "right": null,
+        "top": null,
+        "visibility": null,
+        "width": null
+      }
+    },
+    "bcebe981e87a444683ba9fe0304e598e": {
+      "model_name": "AnyModel",
+      "model_module": "anywidget",
+      "model_module_version": "~0.11.*",
+      "state": {
+        "_anywidget_id": "ipyannote.blocks.htranscript.HTranscript",
+        "_css": ".ipyannote-transcript .transcript-segment{background-color:var(--speaker-color);color:var(--speaker-text-color)}.ipyannote-transcript .transcript-segment.future{background-color:color-mix(in srgb,var(--speaker-color) 25%,transparent);color:inherit}.ipyannote-transcript .transcript-segment.active{font-weight:700;outline:2px solid currentColor;outline-offset:-2px}.horizontal-displayer{display:flex;gap:10px;position:relative}.horizontal-displayer .transcript-segment{display:flex;align-items:center;padding:5px;font-family:monospace}.horizontal-displayer .transcript-segment:hover{cursor:pointer}.horizontal-displayer .transcript-segment.deletion{border-top:10px solid rgb(255,170,0)}.horizontal-displayer .transcript-segment.hypothesis.deletion{visibility:hidden}.horizontal-displayer .transcript-segment.insertion{border-top:10px solid rgb(170,0,255)}.horizontal-displayer .transcript-segment.reference.insertion{visibility:hidden}.horizontal-displayer .transcript-segment.substitution{border-top:10px solid rgb(255,0,0)}\n",
+        "_dom_classes": [],
+        "_esm": "var x=e=>{let i=/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.exec(e);if(!i)return null;let t=i[1];return t.length===3&&(t=t.split(\"\").map(o=>o+o).join(\"\")),\"#\"+t},b=e=>{let i=x(e);if(!i)return!1;let t=parseInt(i.slice(1),16),o=t>>16&255,u=t>>8&255,h=t&255;return .2126*o+.7152*u+.0722*h>128};function _({model:e,el:i}){let t=document.createElement(\"div\");t.tabIndex=-1,t.classList.add(\"horizontal-displayer\"),t.style.height=\"50px\",t.style.width=e.get(\"width\"),t.style.overflowX=\"auto\",t.addEventListener(\"scroll\",()=>{e.set(\"scroll_left\",t.scrollLeft),e.save_changes()});function o(){let r={...e.get(\"labels\")},l=e.get(\"transcript\");for(;t.firstChild;)t.removeChild(t.firstChild);l.forEach(s=>{let n=document.createElement(\"div\");n.textContent=s.text,n.style.whiteSpace=\"nowrap\",n.setAttribute(\"data-start\",s.start.toString()),n.setAttribute(\"data-end\",s.end.toString()),n.classList.add(\"transcript-segment\"),n.classList.add(`${s.source}`),n.classList.add(`${s.status}`);let d=s.speaker,p=r[d]?r[d]:\"#ffffff\";n.style.setProperty(\"--speaker-color\",p),n.style.setProperty(\"--speaker-text-color\",b(p)?\"#000000\":\"#ffffff\"),t.appendChild(n),n.addEventListener(\"click\",()=>{e.set(\"current_time\",s.start),e.save_changes()})})}function u(r,l){let n=r.offsetLeft+r.offsetWidth/2-l.clientWidth/2;l.scrollTo({left:n,behavior:\"auto\"})}function h(){t.scrollTo({left:e.get(\"scroll_left\")})}let c=null;function f(){let r=e.get(\"current_time\"),l=t.querySelectorAll(\"div\"),s=null,n=null,d=1/0;l.forEach(a=>{let g=parseFloat(a.getAttribute(\"data-start\")||\"0\"),m=parseFloat(a.getAttribute(\"data-end\")||\"0\"),y=Math.max(g-r,r-m,0);y<d&&(d=y,n=a),a.classList.toggle(\"future\",r<g),r>=g&&r<m?(a.classList.add(\"active\"),s=a):a.classList.remove(\"active\")});let p=s??n;p!==c&&(c=p,c&&u(c,t))}return e.on(\"change:transcript\",()=>{o(),f()}),e.on(\"change:labels\",()=>{o(),f()}),o(),e.on(\"change:current_time\",f),e.on(\"change:scroll_left\",h),e.on(\"change:width\",()=>{t.style.width=e.get(\"width\")}),i.classList.add(\"ipyannote\",\"ipyannote-transcript\"),i.appendChild(t),f(),()=>{}}var z={render:_};export{z as default};\n",
+        "_model_module": "anywidget",
+        "_model_module_version": "~0.11.*",
+        "_model_name": "AnyModel",
+        "_view_count": null,
+        "_view_module": "anywidget",
+        "_view_module_version": "~0.11.*",
+        "_view_name": "AnyView",
+        "current_time": 0.0,
+        "labels": {},
+        "layout": "IPY_MODEL_3506e03ad97b41cb8d1de3c2335afc3e",
+        "scroll_left": 0.0,
+        "tabbable": null,
+        "tooltip": null,
+        "transcript": [
+          {
+            "start": 3.385,
+            "end": 3.465,
+            "speaker": "SPEAKER_01",
+            "text": "Oh"
+          },
+          {
+            "start": 3.625,
+            "end": 3.705,
+            "speaker": "SPEAKER_01",
+            "text": "yeah,"
+          },
+          {
+            "start": 3.865,
+            "end": 4.105,
+            "speaker": "SPEAKER_01",
+            "text": "coffee"
+          },
+          {
+            "start": 4.185,
+            "end": 4.345,
+            "speaker": "SPEAKER_01",
+            "text": "cubs"
+          },
+          {
+            "start": 4.425,
+            "end": 4.665,
+            "speaker": "SPEAKER_01",
+            "text": "everywhere."
+          },
+          {
+            "start": 13.065,
+            "end": 13.145,
+            "speaker": "SPEAKER_01",
+            "text": "Or"
+          },
+          {
+            "start": 13.305,
+            "end": 13.385,
+            "speaker": "SPEAKER_01",
+            "text": "just"
+          },
+          {
+            "start": 13.385,
+            "end": 13.705,
+            "speaker": "SPEAKER_01",
+            "text": "talks"
+          },
+          {
+            "start": 13.705,
+            "end": 13.865,
+            "speaker": "SPEAKER_01",
+            "text": "right"
+          },
+          {
+            "start": 13.865,
+            "end": 14.025,
+            "speaker": "SPEAKER_01",
+            "text": "over"
+          },
+          {
+            "start": 14.025,
+            "end": 14.185,
+            "speaker": "SPEAKER_01",
+            "text": "them."
+          },
+          {
+            "start": 24.805,
+            "end": 25.045,
+            "speaker": "SPEAKER_01",
+            "text": "Yeah."
+          },
+          {
+            "start": 25.125,
+            "end": 25.285,
+            "speaker": "SPEAKER_01",
+            "text": "We"
+          },
+          {
+            "start": 25.285,
+            "end": 25.445,
+            "speaker": "SPEAKER_01",
+            "text": "just"
+          },
+          {
+            "start": 25.445,
+            "end": 25.765,
+            "speaker": "SPEAKER_01",
+            "text": "filter"
+          },
+          {
+            "start": 25.765,
+            "end": 25.925,
+            "speaker": "SPEAKER_01",
+            "text": "it"
+          },
+          {
+            "start": 25.925,
+            "end": 26.085,
+            "speaker": "SPEAKER_01",
+            "text": "out"
+          },
+          {
+            "start": 26.085,
+            "end": 26.485,
+            "speaker": "SPEAKER_01",
+            "text": "automatically."
+          }
+        ],
+        "width": "100%"
+      }
+    },
+    "3506e03ad97b41cb8d1de3c2335afc3e": {
+      "model_name": "LayoutModel",
+      "model_module": "@jupyter-widgets/base",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/base",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LayoutModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/base",
+        "_view_module_version": "2.0.0",
+        "_view_name": "LayoutView",
+        "align_content": null,
+        "align_items": null,
+        "align_self": null,
+        "border_bottom": null,
+        "border_left": null,
+        "border_right": null,
+        "border_top": null,
+        "bottom": null,
+        "display": null,
+        "flex": null,
+        "flex_flow": null,
+        "grid_area": null,
+        "grid_auto_columns": null,
+        "grid_auto_flow": null,
+        "grid_auto_rows": null,
+        "grid_column": null,
+        "grid_gap": null,
+        "grid_row": null,
+        "grid_template_areas": null,
+        "grid_template_columns": null,
+        "grid_template_rows": null,
+        "height": null,
+        "justify_content": null,
+        "justify_items": null,
+        "left": null,
+        "margin": null,
+        "max_height": null,
+        "max_width": null,
+        "min_height": null,
+        "min_width": null,
+        "object_fit": null,
+        "object_position": null,
+        "order": null,
+        "overflow": null,
+        "padding": null,
+        "right": null,
+        "top": null,
+        "visibility": null,
+        "width": null
+      }
+    },
+    "833563b5b3e54be29b0e463d1ee8650a": {
+      "model_name": "LayoutModel",
+      "model_module": "@jupyter-widgets/base",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/base",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LayoutModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/base",
+        "_view_module_version": "2.0.0",
+        "_view_name": "LayoutView",
+        "align_content": null,
+        "align_items": null,
+        "align_self": null,
+        "border_bottom": null,
+        "border_left": null,
+        "border_right": null,
+        "border_top": null,
+        "bottom": null,
+        "display": null,
+        "flex": null,
+        "flex_flow": null,
+        "grid_area": null,
+        "grid_auto_columns": null,
+        "grid_auto_flow": null,
+        "grid_auto_rows": null,
+        "grid_column": null,
+        "grid_gap": null,
+        "grid_row": null,
+        "grid_template_areas": null,
+        "grid_template_columns": null,
+        "grid_template_rows": null,
+        "height": null,
+        "justify_content": null,
+        "justify_items": null,
+        "left": null,
+        "margin": null,
+        "max_height": null,
+        "max_width": null,
+        "min_height": null,
+        "min_width": null,
+        "object_fit": null,
+        "object_position": null,
+        "order": null,
+        "overflow": null,
+        "padding": null,
+        "right": null,
+        "top": null,
+        "visibility": null,
+        "width": null
+      }
+    },
+    "4b4cbde3b19f4227bee6ceb3f7a3af52": {
+      "model_name": "AnyModel",
+      "model_module": "anywidget",
+      "model_module_version": "~0.11.*",
+      "state": {
+        "_anywidget_id": "ipyannote.blocks.labels.Labels",
+        "_css": ".ipyannote-labels button{border-radius:0;border:0;cursor:pointer;font-family:Roboto,sans-serif;font-size:1em;margin:2px;padding:3px 10px;transition:transform .25s ease-in-out}\n",
+        "_dom_classes": [],
+        "_esm": "function d(e){if(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(e))return e;let n=document.createElement(\"div\");n.style.color=e,document.body.appendChild(n);let t=getComputedStyle(n).color;document.body.removeChild(n);let a=t.match(/rgba?\\(\\s*(\\d+),\\s*(\\d+),\\s*(\\d+)/);if(!a)return\"#000000\";let i=parseInt(a[1],10),l=parseInt(a[2],10),r=parseInt(a[3],10);return\"#\"+[i,l,r].map(s=>s.toString(16).padStart(2,\"0\")).join(\"\")}var g=e=>{let n=/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.exec(e);if(!n)return null;let t=n[1];return t.length===3&&(t=t.split(\"\").map(a=>a+a).join(\"\")),\"#\"+t},p=e=>{let n=g(e);if(!n)return!1;let t=parseInt(n.slice(1),16),a=t>>16&255,i=t>>8&255,l=t&255;return .2126*a+.7152*i+.0722*l>128};function b({model:e,el:n}){let t=document.createElement(\"div\");t.tabIndex=-1;function a(){let i={...e.get(\"labels\")},l=e.get(\"active_label\");for(;t.firstChild;)t.removeChild(t.firstChild);for(let r in i){let s=r==l,o=document.createElement(\"button\");o.addEventListener(\"click\",()=>{e.get(\"active_label\")==r?e.set(\"active_label\",null):e.set(\"active_label\",r),e.save_changes()}),o.textContent=r,o.style.backgroundColor=i[r];let c=p(d(i[r]))?\"black\":\"white\";o.style.color=c,s&&(o.classList.add(\"active_label\"),c===\"white\"?o.style.backgroundImage=\"repeating-linear-gradient(45deg, transparent, transparent 10px, #888 10px, #888 15px)\":o.style.backgroundImage=\"repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 1) 10px, rgba(255, 255, 255, 1) 15px)\"),t.appendChild(o)}}return e.on(\"change:labels\",a),e.on(\"change:active_label\",a),a(),n.classList.add(\"ipyannote\",\"ipyannote-labels\"),n.appendChild(t),()=>{}}var y={render:b};export{y as default};\n",
+        "_model_module": "anywidget",
+        "_model_module_version": "~0.11.*",
+        "_model_name": "AnyModel",
+        "_view_count": null,
+        "_view_module": "anywidget",
+        "_view_module_version": "~0.11.*",
+        "_view_name": "AnyView",
+        "active_label": null,
+        "labels": {
+          "SPEAKER_00": "#008b61",
+          "SPEAKER_01": "#7661c4"
+        },
+        "layout": "IPY_MODEL_27d0f5e284064208aabee2915a9c137c",
+        "tabbable": null,
+        "tooltip": null
+      }
+    },
+    "27d0f5e284064208aabee2915a9c137c": {
+      "model_name": "LayoutModel",
+      "model_module": "@jupyter-widgets/base",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/base",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LayoutModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/base",
+        "_view_module_version": "2.0.0",
+        "_view_name": "LayoutView",
+        "align_content": null,
+        "align_items": null,
+        "align_self": null,
+        "border_bottom": null,
+        "border_left": null,
+        "border_right": null,
+        "border_top": null,
+        "bottom": null,
+        "display": null,
+        "flex": null,
+        "flex_flow": null,
+        "grid_area": null,
+        "grid_auto_columns": null,
+        "grid_auto_flow": null,
+        "grid_auto_rows": null,
+        "grid_column": null,
+        "grid_gap": null,
+        "grid_row": null,
+        "grid_template_areas": null,
+        "grid_template_columns": null,
+        "grid_template_rows": null,
+        "height": null,
+        "justify_content": null,
+        "justify_items": null,
+        "left": null,
+        "margin": null,
+        "max_height": null,
+        "max_width": null,
+        "min_height": null,
+        "min_width": null,
+        "object_fit": null,
+        "object_position": null,
+        "order": null,
+        "overflow": null,
+        "padding": null,
+        "right": null,
+        "top": null,
+        "visibility": null,
+        "width": null
+      }
+    },
+    "e2f20db6d85240f9ba1fbd9cc5da1135": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_4b4cbde3b19f4227bee6ceb3f7a3af52",
+          "labels"
+        ],
+        "target": [
+          "IPY_MODEL_a33fadd61a0049c2a8db17e046cb0b05",
+          "labels"
+        ]
+      }
+    },
+    "822469b26ad142828e798055fcc2e2be": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_4b4cbde3b19f4227bee6ceb3f7a3af52",
+          "labels"
+        ],
+        "target": [
+          "IPY_MODEL_bcebe981e87a444683ba9fe0304e598e",
+          "labels"
+        ]
+      }
+    },
+    "1c6bd6e67363490ea8b7e2d26face7a6": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_a33fadd61a0049c2a8db17e046cb0b05",
+          "current_time"
+        ],
+        "target": [
+          "IPY_MODEL_bcebe981e87a444683ba9fe0304e598e",
+          "current_time"
+        ]
+      }
+    }
+  }
+}
+</script>
+<script type="application/vnd.jupyter.widget-view+json">
+{"version_major": 2, "version_minor": 0, "model_id": "a6446865b2434a04b18120266fc16af7"}
+</script>
+</body></html>

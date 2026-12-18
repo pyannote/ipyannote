@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audio &amp; data formats · ipyannote</title><meta name="description" content="You can [synchronize](synchronization.html) different recordings as long as their `Waveform` widgets have the same duration. The playhead follows elapsed time, so 5 seconds in one "><link rel="icon" href="assets/favicon.svg?v=204f6194136f" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=057364510bdf"><link rel="stylesheet" href="assets/highlight.css"><script src="assets/site.js?v=f313e08cc8c8" defer></script></head><body class="audio-page">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="header-inner"><button id="menu" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><a href="index.html" class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 24" fill="#008b61">
+  <path id="pyannote-mark" d="M8.897 3.32A3.024 3.024 0 0 1 11.9.706h.566l-3.03 22.588c-1.705 0-3.02-1.492-2.795-3.172L8.897 3.32ZM4.728 6.585a2.447 2.447 0 0 1 2.43-2.115l-2.02 15.06a1.872 1.872 0 0 1-1.863-2.115l1.453-10.83ZM1.626 8.827a1.57 1.57 0 0 1 1.557-1.345l-1.285 9.036a1.182 1.182 0 0 1-1.175-1.345l.903-6.346ZM13.69 5.223l.606-4.517h11.375c1.939 0 3.379 1.784 2.958 3.665l-1.683 7.53a3.026 3.026 0 0 1-2.959 2.358h-4.31a3.024 3.024 0 0 0-3.004 2.613l-.51 3.808a3.024 3.024 0 0 1-3.005 2.614h-1.892l1.818-13.553h7.975a2.27 2.27 0 0 0 2.22-1.769c.315-1.41-.765-2.749-2.22-2.749H13.69Z"/>
+</svg>ipyannote</a><span class="version">1.0.0</span><button id="search-open" class="search-open" aria-label="Search documentation"><span>Search documentation…</span><kbd>⌘ K</kbd></button><div class="header-links"><a href="https://github.com/pyannote/ipyannote">GitHub</a><a href="https://www.pyannote.ai" class="external">pyannoteAI</a><button id="theme" class="theme" aria-label="Toggle color theme">◐</button></div></div></header>
+<div class="shell"><nav class="sidebar" aria-label="Documentation"><div class="nav-group"><h2><a href="introduction.html">Getting started</a></h2><a href="introduction.html">Introduction</a><a href="installation.html">Installation</a></div><div class="nav-group"><h2><a href="widgets.html">Widgets</a></h2><a href="waveform.html">Waveform</a><a href="controls.html">Controls</a><a href="labels.html">Labels</a><a href="htranscript.html">Horizontal transcript</a><a href="vtranscript.html">Vertical transcript</a><a href="series.html">Time series</a><a href="timeline.html">Timeline</a><a href="spectrogram.html">Spectrogram</a></div><div class="nav-group"><h2><a href="applications.html">Applications</a></h2><a href="annotation.html">Annotation editor</a><a href="itranscription.html">Transcription viewer</a><a href="der.html">Diarization errors</a><a href="wer.html">Transcription errors</a></div><div class="nav-group"><h2><a href="synchronization.html">Guides</a></h2><a href="synchronization.html">Synchronize views</a><a href="observe.html">Respond to edits in Python</a><a href="audio.html" class="current" aria-current="page">Audio &amp; data formats</a><a href="shortcuts.html">Mouse, keyboard &amp; gamepad</a><a href="embedding.html">Embed in a website</a></div><div class="nav-group"><h2><a href="reference.html">Reference &amp; support</a></h2><a href="reference.html">Python API</a><a href="troubleshooting.html">Troubleshooting</a><a href="development.html">Development &amp; deployment</a><a href="license.html">License</a></div></nav><main id="content"><div class="eyebrow">Guides</div><div class="title-row"><h1>Audio &amp; data formats</h1><button id="copy-page" class="copy-page" data-source="sources/audio.md">Copy page</button></div><article class="article"><p>You can <a href="synchronization.html">synchronize</a> different recordings as long as their <code>Waveform</code> widgets have the same duration. The playhead follows elapsed time, so 5 seconds in one recording corresponds to 5 seconds in the other.</p>
+<p>Audio is loaded into memory and encoded for the browser. Large recordings increase both memory use and exported page size.</p>
+<h2 id="bundled-sample">Bundled sample</h2>
+<p>Import <code>sample</code> from <code>ipyannote</code> to use the same 30-second conversation as the tutorials. Try the examples here or <a href="notebooks/audio.ipynb">download the notebook</a>.</p>
+<div class="notebook-example browser-window"><div class="browser-bar notebook-window-header"><div class="browser-tabs"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>audio.ipynb</span></div></div><div class="nb-row"><span class="nb-prompt">In [1]:</span><div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">VBox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTranscript</span><span class="p">,</span> <span class="n">Labels</span><span class="p">,</span> <span class="n">Waveform</span><span class="p">,</span> <span class="n">sample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote.utils.sync</span><span class="w"> </span><span class="kn">import</span> <span class="n">sync_views</span>
+
+<span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"SPEAKER_00"</span><span class="p">:</span> <span class="s2">"#008b61"</span><span class="p">,</span> <span class="s2">"SPEAKER_01"</span><span class="p">:</span> <span class="s2">"#7661c4"</span><span class="p">}</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">Labels</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span>
+<span class="n">waveform</span> <span class="o">=</span> <span class="n">Waveform</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">AUDIO</span><span class="p">,</span> <span class="n">annotation</span><span class="o">=</span><span class="n">sample</span><span class="o">.</span><span class="n">DIARIZATION</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
+
+<span class="c1"># sample.WORDS[0] is one timed word.</span>
+<span class="c1"># {"start": 0.125, "end": 0.205, "speaker": "SPEAKER_00", "text": "So"}</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">HTranscript</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">WORDS</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
+<span class="n">sync_views</span><span class="p">(</span><span class="n">waveform</span><span class="p">,</span> <span class="n">words</span><span class="p">)</span>
+<span class="n">VBox</span><span class="p">([</span><span class="n">waveform</span><span class="p">,</span> <span class="n">words</span><span class="p">])</span>
+</code></pre></div></div><div class="nb-row nb-output"><span class="nb-prompt">Out[1]:</span><iframe class="walkthrough-output" loading="lazy" title="Bundled sample" src="examples/audio-1.html"></iframe></div></div>
+<p>Click a word to move the playhead. The colors identify the same speakers in both rows.</p>
+<p>The sample includes simplified Precision-3 results. You can also inspect the <a href="assets/sample/excerpt.wav">WAV recording</a> and <a href="assets/sample/metadata.json">results in JSON</a>. All <code>start</code> and <code>end</code> times are <strong>seconds from the start of the excerpt</strong>. Speaker IDs match across all sections.</p>
+<table>
+<thead>
+<tr>
+<th>Python expression</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample.AUDIO</code></td>
+<td>Path to the bundled WAV recording.</td>
+</tr>
+<tr>
+<td><code>sample.DIARIZATION</code></td>
+<td>Speaker turns with <code>start</code>, <code>end</code>, and <code>speaker</code>. Overlapping turns represent simultaneous speech.</td>
+</tr>
+<tr>
+<td><code>sample.WORDS</code></td>
+<td>One entry per word: <code>start</code>, <code>end</code>, <code>speaker</code>, and <code>text</code>.</td>
+</tr>
+<tr>
+<td><code>sample.TRANSCRIPT</code></td>
+<td>The same transcript grouped into longer speaker turns, with the same four fields.</td>
+</tr>
+<tr>
+<td><code>sample.PROBABILITIES["step"]</code></td>
+<td>Seconds between samples: <code>0.02</code> (20 ms). Sample index <code>i</code> corresponds to time <code>i * step</code>.</td>
+</tr>
+<tr>
+<td><code>sample.PROBABILITIES["speakers"]</code></td>
+<td>A mapping from each speaker ID to their speech-probability array.</td>
+</tr>
+<tr>
+<td><code>sample.PROBABILITIES["speech"]</code></td>
+<td>Probability that anyone is speaking at each sample.</td>
+</tr>
+<tr>
+<td><code>sample.PROBABILITIES["overlap"]</code></td>
+<td>Probability of overlapping speech at each sample.</td>
+</tr>
+</tbody>
+</table>
+<p>All probability values are already on a <strong>0–1 scale</strong>, and each array contains 1,500 samples spanning 30 seconds. Do not divide them by 100. Unused API fields have been removed. Segments crossing the end of the excerpt are clipped to 30 seconds. The final word may be cut off in the audio.</p>
+<h2 id="wav-files">WAV files</h2>
+<p>Pass a filename or a <code>pathlib.Path</code> directly to <code>Waveform</code>. Click the waveform and press <kbd>Space</kbd> to play or pause.</p>
+<div class="notebook-example browser-window"><div class="browser-bar notebook-window-header"><div class="browser-tabs"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>audio.ipynb</span></div></div><div class="nb-row"><span class="nb-prompt">In [2]:</span><div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote</span><span class="w"> </span><span class="kn">import</span> <span class="n">Waveform</span><span class="p">,</span> <span class="n">sample</span>
+
+<span class="n">Waveform</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">AUDIO</span><span class="p">)</span>
+</code></pre></div></div><div class="nb-row nb-output"><span class="nb-prompt">Out[2]:</span><iframe class="walkthrough-output" loading="lazy" title="WAV files" src="examples/audio-2.html"></iframe></div></div>
+<p>Core widgets first try <code>scipy.io.wavfile.read</code>. For other formats they fall back to <code>torchcodec.decoders.AudioDecoder</code>, available with <code>uv add ipyannote --extra io</code>.</p>
+<p>On a <code>Waveform</code>, <code>widget.audio</code> is write-only. Assigning a new recording resets the annotations and markers and updates <code>widget.duration</code>. Read <code>widget.annotation</code> first if you want to keep your corrections.</p>
+<h2 id="preloaded-audio">Preloaded audio</h2>
+<p>If you already have audio in memory, pass a dictionary with a <code>waveform</code> tensor and an integer <code>sample_rate</code>. The tensor must be on the CPU and have shape <strong>channels × samples</strong>. If it tracks gradients, call <code>tensor.detach().cpu()</code> first.</p>
+<p>This example reads the mono sample into memory and adds a channel dimension. If PyTorch is unavailable, the example plays the same file directly.</p>
+<div class="notebook-example browser-window"><div class="browser-bar notebook-window-header"><div class="browser-tabs"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>audio.ipynb</span></div></div><div class="nb-row"><span class="nb-prompt">In [3]:</span><div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">wavfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote</span><span class="w"> </span><span class="kn">import</span> <span class="n">Waveform</span><span class="p">,</span> <span class="n">sample</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">audio</span> <span class="o">=</span> <span class="n">sample</span><span class="o">.</span><span class="n">AUDIO</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">rate</span><span class="p">,</span> <span class="n">samples</span> <span class="o">=</span> <span class="n">wavfile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">AUDIO</span><span class="p">)</span>
+    <span class="n">waveform</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">audio</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"waveform"</span><span class="p">:</span> <span class="n">waveform</span><span class="p">,</span> <span class="s2">"sample_rate"</span><span class="p">:</span> <span class="n">rate</span><span class="p">}</span>
+
+<span class="n">Waveform</span><span class="p">(</span><span class="n">audio</span><span class="p">)</span>
+</code></pre></div></div><div class="nb-row nb-output"><span class="nb-prompt">Out[3]:</span><iframe class="walkthrough-output" loading="lazy" title="Preloaded audio" src="examples/audio-3.html"></iframe></div></div>
+<h2 id="annotation-data">Annotation data</h2>
+<p>Pass a <code>pyannote.core.Annotation</code> or a list of dictionaries to <code>Waveform</code>. Each dictionary needs <code>start</code>, <code>end</code>, and either <code>speaker</code> or <code>label</code>. You can add an <code>id</code> to identify a region across edits.</p>
+<p>Here are two turns from the sample. Both speakers talk at once just after 13 seconds. Click near the overlap and press <kbd>Space</kbd> to listen.</p>
+<div class="notebook-example browser-window"><div class="browser-bar notebook-window-header"><div class="browser-tabs"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>audio.ipynb</span></div></div><div class="nb-row"><span class="nb-prompt">In [4]:</span><div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pyannote.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotation</span><span class="p">,</span> <span class="n">Segment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote</span><span class="w"> </span><span class="kn">import</span> <span class="n">Labels</span><span class="p">,</span> <span class="n">Waveform</span><span class="p">,</span> <span class="n">sample</span>
+
+<span class="n">annotation</span> <span class="o">=</span> <span class="n">Annotation</span><span class="p">()</span>
+<span class="n">annotation</span><span class="p">[</span><span class="n">Segment</span><span class="p">(</span><span class="mf">9.845</span><span class="p">,</span> <span class="mf">13.345</span><span class="p">),</span> <span class="s2">"turn-1"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"SPEAKER_00"</span>
+<span class="n">annotation</span><span class="p">[</span><span class="n">Segment</span><span class="p">(</span><span class="mf">13.065</span><span class="p">,</span> <span class="mf">14.105</span><span class="p">),</span> <span class="s2">"turn-2"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"SPEAKER_01"</span>
+
+<span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"SPEAKER_00"</span><span class="p">:</span> <span class="s2">"#008b61"</span><span class="p">,</span> <span class="s2">"SPEAKER_01"</span><span class="p">:</span> <span class="s2">"#7661c4"</span><span class="p">}</span>
+<span class="n">Waveform</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">AUDIO</span><span class="p">,</span> <span class="n">annotation</span><span class="o">=</span><span class="n">annotation</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">Labels</span><span class="p">(</span><span class="n">colors</span><span class="p">))</span>
+</code></pre></div></div><div class="nb-row nb-output"><span class="nb-prompt">Out[4]:</span><iframe class="walkthrough-output" loading="lazy" title="Annotation data" src="examples/audio-4.html"></iframe></div></div>
+<h2 id="audio-normalization">Audio normalization</h2>
+<p>Waveform and Spectrogram cast audio to float32 and normalize by the maximum absolute amplitude before encoding. These views are for navigation and inspection. They are not calibrated loudness meters.</p></article><div class="pagination"><a href="observe.html"><small>Previous</small>Respond to edits in Python</a><a href="shortcuts.html"><small>Next</small>Mouse, keyboard &amp; gamepad</a></div><footer><span>From <a href="https://www.pyannote.ai">pyannoteAI</a>, with 💚.</span><span><a href="license.html">MIT licensed · free to use</a></span></footer></main><aside class="toc" aria-label="On this page"><h2>On this page</h2><div class="toc">
+<ul>
+<li><a href="#bundled-sample">Bundled sample</a></li>
+<li><a href="#wav-files">WAV files</a></li>
+<li><a href="#preloaded-audio">Preloaded audio</a></li>
+<li><a href="#annotation-data">Annotation data</a></li>
+<li><a href="#audio-normalization">Audio normalization</a></li>
+</ul>
+</div>
+</aside></div>
+<dialog id="search-dialog" aria-label="Search documentation"><div class="search-row"><input id="search-input" type="search" placeholder="Search widgets, guides, and API…" aria-label="Search query"><button id="search-close" aria-label="Close search">Esc</button></div><div id="search-results" aria-live="polite"></div></dialog>
+
+</body></html>

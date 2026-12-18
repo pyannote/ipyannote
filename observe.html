@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Respond to edits in Python · ipyannote</title><meta name="description" content="You can ask Python to run a function whenever a widget value changes. Let’s use `observe` to keep a history of speaker corrections so you can go back to an earlier version."><link rel="icon" href="assets/favicon.svg?v=204f6194136f" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=057364510bdf"><link rel="stylesheet" href="assets/highlight.css"><script src="assets/site.js?v=f313e08cc8c8" defer></script></head><body class="observe-page">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="header-inner"><button id="menu" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><a href="index.html" class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 24" fill="#008b61">
+  <path id="pyannote-mark" d="M8.897 3.32A3.024 3.024 0 0 1 11.9.706h.566l-3.03 22.588c-1.705 0-3.02-1.492-2.795-3.172L8.897 3.32ZM4.728 6.585a2.447 2.447 0 0 1 2.43-2.115l-2.02 15.06a1.872 1.872 0 0 1-1.863-2.115l1.453-10.83ZM1.626 8.827a1.57 1.57 0 0 1 1.557-1.345l-1.285 9.036a1.182 1.182 0 0 1-1.175-1.345l.903-6.346ZM13.69 5.223l.606-4.517h11.375c1.939 0 3.379 1.784 2.958 3.665l-1.683 7.53a3.026 3.026 0 0 1-2.959 2.358h-4.31a3.024 3.024 0 0 0-3.004 2.613l-.51 3.808a3.024 3.024 0 0 1-3.005 2.614h-1.892l1.818-13.553h7.975a2.27 2.27 0 0 0 2.22-1.769c.315-1.41-.765-2.749-2.22-2.749H13.69Z"/>
+</svg>ipyannote</a><span class="version">1.0.0</span><button id="search-open" class="search-open" aria-label="Search documentation"><span>Search documentation…</span><kbd>⌘ K</kbd></button><div class="header-links"><a href="https://github.com/pyannote/ipyannote">GitHub</a><a href="https://www.pyannote.ai" class="external">pyannoteAI</a><button id="theme" class="theme" aria-label="Toggle color theme">◐</button></div></div></header>
+<div class="shell"><nav class="sidebar" aria-label="Documentation"><div class="nav-group"><h2><a href="introduction.html">Getting started</a></h2><a href="introduction.html">Introduction</a><a href="installation.html">Installation</a></div><div class="nav-group"><h2><a href="widgets.html">Widgets</a></h2><a href="waveform.html">Waveform</a><a href="controls.html">Controls</a><a href="labels.html">Labels</a><a href="htranscript.html">Horizontal transcript</a><a href="vtranscript.html">Vertical transcript</a><a href="series.html">Time series</a><a href="timeline.html">Timeline</a><a href="spectrogram.html">Spectrogram</a></div><div class="nav-group"><h2><a href="applications.html">Applications</a></h2><a href="annotation.html">Annotation editor</a><a href="itranscription.html">Transcription viewer</a><a href="der.html">Diarization errors</a><a href="wer.html">Transcription errors</a></div><div class="nav-group"><h2><a href="synchronization.html">Guides</a></h2><a href="synchronization.html">Synchronize views</a><a href="observe.html" class="current" aria-current="page">Respond to edits in Python</a><a href="audio.html">Audio &amp; data formats</a><a href="shortcuts.html">Mouse, keyboard &amp; gamepad</a><a href="embedding.html">Embed in a website</a></div><div class="nav-group"><h2><a href="reference.html">Reference &amp; support</a></h2><a href="reference.html">Python API</a><a href="troubleshooting.html">Troubleshooting</a><a href="development.html">Development &amp; deployment</a><a href="license.html">License</a></div></nav><main id="content"><div class="eyebrow">Guides</div><div class="title-row"><h1>Respond to edits in Python</h1><button id="copy-page" class="copy-page" data-source="sources/observe.md">Copy page</button></div><article class="article"><p>You can ask Python to run a function whenever a widget value changes. Let’s use <code>observe</code> to keep a history of speaker corrections so you can go back to an earlier version.</p>
+<p><strong><a href="notebooks/observe.ipynb">Download the notebook</a> and run the cells in order in Jupyter.</strong> You can edit the waveform on this page, but the Python functions below need a live kernel.</p>
+<h2 id="start-with-a-waveform">Start with a waveform</h2>
+<p>Run this cell once. Python sends the recording and speaker turns to the widget. When you drag a boundary, the widget sends the updated turns back to Python through <code>widget.segments</code>.</p>
+<div class="notebook-example browser-window"><div class="browser-bar notebook-window-header"><div class="browser-tabs"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>observe.ipynb</span></div></div><div class="nb-row"><span class="nb-prompt">In [1]:</span><div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote</span><span class="w"> </span><span class="kn">import</span> <span class="n">Waveform</span><span class="p">,</span> <span class="n">sample</span>
+
+<span class="n">widget</span> <span class="o">=</span> <span class="n">Waveform</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">AUDIO</span><span class="p">,</span> <span class="n">annotation</span><span class="o">=</span><span class="n">sample</span><span class="o">.</span><span class="n">DIARIZATION</span><span class="p">)</span>
+<span class="n">widget</span>
+</code></pre></div></div><div class="nb-row nb-output"><span class="nb-prompt">Out[1]:</span><iframe class="walkthrough-output" loading="lazy" title="Start with a waveform" src="examples/observe-1.html"></iframe></div></div>
+<p>You can read <code>widget.annotation</code> at any time to get a snapshot of the turns. To find out <strong>when</strong> to take a new snapshot, watch <code>segments</code>. It’s the synchronized attribute that <code>annotation</code> reads to build a <code>pyannote.core.Annotation</code>.</p>
+<h2 id="record-each-correction">Record each correction</h2>
+<p>Run the next cell before making your first edit. It saves the starting annotation and displays a counter below the cell.</p>
+<div class="notebook-example browser-window"><div class="browser-bar notebook-window-header"><div class="browser-tabs"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>observe.ipynb</span></div></div><div class="nb-row"><span class="nb-prompt">In [2]:</span><div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Label</span>
+
+<span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">widget</span><span class="o">.</span><span class="n">annotation</span><span class="p">]</span>
+<span class="n">status</span> <span class="o">=</span> <span class="n">Label</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="s2">"No corrections yet"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">turns</span><span class="p">(</span><span class="n">segments</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">s</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"end"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"label"</span><span class="p">])</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">segments</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">record_edit</span><span class="p">(</span><span class="n">change</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">turns</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">"old"</span><span class="p">])</span> <span class="o">==</span> <span class="n">turns</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">"new"</span><span class="p">]):</span>
+        <span class="k">return</span>
+    <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">widget</span><span class="o">.</span><span class="n">annotation</span><span class="p">)</span>
+    <span class="n">status</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Corrections recorded: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="n">widget</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="n">record_edit</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s2">"segments"</span><span class="p">)</span>
+<span class="n">status</span>
+</code></pre></div></div></div>
+<p>Click a turn to select it. The counter stays at zero because only the selection changed. Now drag the edge of that turn and release it. Python saves the corrected annotation and updates the counter without you rerunning the cell.</p>
+<p>Each segment also has an ID and an <code>active</code> flag. Comparing just the times and speaker labels lets us ignore selection changes while still catching a new turn, a deletion, a boundary adjustment or a speaker change.</p>
+<h2 id="what-does-the-callback-receive">What does the callback receive?</h2>
+<p>Jupyter passes your function a dictionary called <code>change</code>. For the callback above, these are the most useful entries.</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>change["owner"]</code></td>
+<td>The waveform that changed. Use this when several widgets share a callback.</td>
+</tr>
+<tr>
+<td><code>change["name"]</code></td>
+<td>The name of the attribute that changed, here <code>"segments"</code>.</td>
+</tr>
+<tr>
+<td><code>change["old"]</code></td>
+<td>The list of turns before the change.</td>
+</tr>
+<tr>
+<td><code>change["new"]</code></td>
+<td>The updated list of turns.</td>
+</tr>
+</tbody>
+</table>
+<p>Changes made from Python can trigger the same callback. For example, assigning a new annotation to <code>widget.annotation</code> replaces <code>widget.segments</code>. If you edit a list or dictionary from Python, assign a new value to the attribute so the widget can detect the change.</p>
+<h2 id="stop-recording-and-restore-a-version">Stop recording and restore a version</h2>
+<p>Run this cell to stop recording and put the original turns back on the waveform. Pass the same function and attribute name you used with <code>observe</code>.</p>
+<div class="notebook-example browser-window"><div class="browser-bar notebook-window-header"><div class="browser-tabs"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>observe.ipynb</span></div></div><div class="nb-row"><span class="nb-prompt">In [3]:</span><div class="codehilite"><pre><span></span><code><span class="n">widget</span><span class="o">.</span><span class="n">unobserve</span><span class="p">(</span><span class="n">record_edit</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s2">"segments"</span><span class="p">)</span>
+<span class="n">widget</span><span class="o">.</span><span class="n">annotation</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</code></pre></div></div></div>
+<p>Look back at the waveform. The boundary you moved should be back where it started. Your corrections are still in <code>history</code>. To display the most recent version again, run <code>widget.annotation = history[-1]</code>. The history lives in memory until you restart the kernel or replace the list.</p>
+<h2 id="what-else-can-you-observe">What else can you observe?</h2>
+<p>Look under <strong>Synchronized state</strong> on each widget page. Pass the attribute name without the <code>widget.</code> prefix to <code>observe</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>Attribute</th>
+<th>What you could do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="waveform.html#synchronized-state">Waveform</a></td>
+<td><code>active_segment_id</code></td>
+<td>Show details for the selected turn. Clear them when the value becomes <code>None</code>.</td>
+</tr>
+<tr>
+<td><a href="labels.html#synchronized-state">Labels</a></td>
+<td><code>active_label</code></td>
+<td>Recalculate speaking time for the selected speaker.</td>
+</tr>
+<tr>
+<td><a href="controls.html#synchronized-state">Controls</a></td>
+<td><code>playing</code></td>
+<td>Save the current position when playback pauses.</td>
+</tr>
+<tr>
+<td><a href="htranscript.html#synchronized-state">Horizontal transcript</a></td>
+<td><code>current_time</code></td>
+<td>Display the text around the playhead. Keep this callback fast because it can run many times during playback.</td>
+</tr>
+</tbody>
+</table>
+<p>If you just want two widgets to follow the same playhead, <a href="synchronization.html">synchronize their views</a>. Those links work in the browser even when there’s no Python kernel.</p></article><div class="pagination"><a href="synchronization.html"><small>Previous</small>Synchronize views</a><a href="audio.html"><small>Next</small>Audio &amp; data formats</a></div><footer><span>From <a href="https://www.pyannote.ai">pyannoteAI</a>, with 💚.</span><span><a href="license.html">MIT licensed · free to use</a></span></footer></main><aside class="toc" aria-label="On this page"><h2>On this page</h2><div class="toc">
+<ul>
+<li><a href="#start-with-a-waveform">Start with a waveform</a></li>
+<li><a href="#record-each-correction">Record each correction</a></li>
+<li><a href="#what-does-the-callback-receive">What does the callback receive?</a></li>
+<li><a href="#stop-recording-and-restore-a-version">Stop recording and restore a version</a></li>
+<li><a href="#what-else-can-you-observe">What else can you observe?</a></li>
+</ul>
+</div>
+</aside></div>
+<dialog id="search-dialog" aria-label="Search documentation"><div class="search-row"><input id="search-input" type="search" placeholder="Search widgets, guides, and API…" aria-label="Search query"><button id="search-close" aria-label="Close search">Esc</button></div><div id="search-results" aria-live="polite"></div></dialog>
+
+</body></html>

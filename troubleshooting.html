@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Troubleshooting · ipyannote</title><meta name="description" content="## A widget is blank"><link rel="icon" href="assets/favicon.svg?v=204f6194136f" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=057364510bdf"><link rel="stylesheet" href="assets/highlight.css"><script src="assets/site.js?v=f313e08cc8c8" defer></script></head><body class="troubleshooting-page">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="header-inner"><button id="menu" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><a href="index.html" class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 24" fill="#008b61">
+  <path id="pyannote-mark" d="M8.897 3.32A3.024 3.024 0 0 1 11.9.706h.566l-3.03 22.588c-1.705 0-3.02-1.492-2.795-3.172L8.897 3.32ZM4.728 6.585a2.447 2.447 0 0 1 2.43-2.115l-2.02 15.06a1.872 1.872 0 0 1-1.863-2.115l1.453-10.83ZM1.626 8.827a1.57 1.57 0 0 1 1.557-1.345l-1.285 9.036a1.182 1.182 0 0 1-1.175-1.345l.903-6.346ZM13.69 5.223l.606-4.517h11.375c1.939 0 3.379 1.784 2.958 3.665l-1.683 7.53a3.026 3.026 0 0 1-2.959 2.358h-4.31a3.024 3.024 0 0 0-3.004 2.613l-.51 3.808a3.024 3.024 0 0 1-3.005 2.614h-1.892l1.818-13.553h7.975a2.27 2.27 0 0 0 2.22-1.769c.315-1.41-.765-2.749-2.22-2.749H13.69Z"/>
+</svg>ipyannote</a><span class="version">1.0.0</span><button id="search-open" class="search-open" aria-label="Search documentation"><span>Search documentation…</span><kbd>⌘ K</kbd></button><div class="header-links"><a href="https://github.com/pyannote/ipyannote">GitHub</a><a href="https://www.pyannote.ai" class="external">pyannoteAI</a><button id="theme" class="theme" aria-label="Toggle color theme">◐</button></div></div></header>
+<div class="shell"><nav class="sidebar" aria-label="Documentation"><div class="nav-group"><h2><a href="introduction.html">Getting started</a></h2><a href="introduction.html">Introduction</a><a href="installation.html">Installation</a></div><div class="nav-group"><h2><a href="widgets.html">Widgets</a></h2><a href="waveform.html">Waveform</a><a href="controls.html">Controls</a><a href="labels.html">Labels</a><a href="htranscript.html">Horizontal transcript</a><a href="vtranscript.html">Vertical transcript</a><a href="series.html">Time series</a><a href="timeline.html">Timeline</a><a href="spectrogram.html">Spectrogram</a></div><div class="nav-group"><h2><a href="applications.html">Applications</a></h2><a href="annotation.html">Annotation editor</a><a href="itranscription.html">Transcription viewer</a><a href="der.html">Diarization errors</a><a href="wer.html">Transcription errors</a></div><div class="nav-group"><h2><a href="synchronization.html">Guides</a></h2><a href="synchronization.html">Synchronize views</a><a href="observe.html">Respond to edits in Python</a><a href="audio.html">Audio &amp; data formats</a><a href="shortcuts.html">Mouse, keyboard &amp; gamepad</a><a href="embedding.html">Embed in a website</a></div><div class="nav-group"><h2><a href="reference.html">Reference &amp; support</a></h2><a href="reference.html">Python API</a><a href="troubleshooting.html" class="current" aria-current="page">Troubleshooting</a><a href="development.html">Development &amp; deployment</a><a href="license.html">License</a></div></nav><main id="content"><div class="eyebrow">Reference &amp; support</div><div class="title-row"><h1>Troubleshooting</h1><button id="copy-page" class="copy-page" data-source="sources/troubleshooting.md">Copy page</button></div><article class="article"><h2 id="a-widget-is-blank">A widget is blank</h2>
+<p>In a notebook, verify anywidget and ipywidgets are installed in the kernel environment, then restart the kernel. In static HTML, check that CDN scripts are allowed and that the exported state includes every referenced model and link. The live examples here display a loading message and a network hint if rendering takes too long.</p>
+<h2 id="playback-does-not-start">Playback does not start</h2>
+<p>Browsers normally require a user gesture before playing audio. Click the play control or focus the Waveform and press <kbd>Space</kbd>. A Controls widget alone cannot play anything: connect its <code>playing</code> and <code>playback_rate</code> traits to a Waveform with <code>js_sync</code>.</p>
+<h2 id="gamepad-input-is-missing">Gamepad input is missing</h2>
+<p><strong>ipyannote supports gamepad input only in Google Chrome.</strong></p>
+<p>Open the <a href="shortcuts.html#gamepad-layout">gamepad tester</a> in Chrome and press a controller button with the tab active.</p>
+<ul>
+<li><strong>Waiting for a controller</strong> — Check the USB cable or Bluetooth pairing, reconnect the controller and reload the page.</li>
+<li><strong>Connected</strong> — Open the <a href="waveform.html">Waveform demo</a>, click the first colored region and press the right shoulder button. The next region should become active.</li>
+</ul>
+<h2 id="cursors-do-not-line-up">Cursors do not line up</h2>
+<p>Call <code>sync_views</code> on the whole group. Check that all <code>Waveform</code> widgets have the same duration and that each <code>TimeSeries</code> has the correct <code>offset</code> and <code>duration</code>. If you want the same event to appear under each cursor, check that its timestamps match across recordings.</p>
+<p><code>HTranscript</code> sizes words by their text width. The active word follows the playhead, but its position on screen can differ from the waveform cursor.</p>
+<h2 id="a-probability-plot-is-saturated">A probability plot is saturated</h2>
+<p>TimeSeries expects values on a 0–1 scale. The scores in <code>sample.PROBABILITIES</code> already use that scale. If you use a raw pyannoteAI response instead, divide its 0–100 probabilities by 100. Use the sampling interval, not a duration guessed from the last speaker turn.</p>
+<h2 id="non-wav-audio-fails">Non-WAV audio fails</h2>
+<p>The core Waveform loader uses torchcodec for non-WAV files. Run <code>uv add ipyannote --extra io</code> and install compatible versions of FFmpeg and PyTorch. Converting the input to WAV is the most portable option.</p>
+<h2 id="a-static-page-ignores-my-python-callback">A static page ignores my Python callback</h2>
+<p>Static widget export preserves JavaScript frontend behavior and links. It does not execute Python callbacks, <code>observe</code> handlers, <code>sync</code>, or <code>exclusive_sync</code>. Export precomputed results or provide a Python runtime for those features.</p>
+<h2 id="edits-disappear-on-reload">Edits disappear on reload</h2>
+<p>The documentation examples keep edits in browser memory. In a live notebook, retrieve <code>waveform.annotation</code> or <code>waveform.segments</code> and explicitly save the result. A static export does not persist changes back to your source data.</p></article><div class="pagination"><a href="reference.html"><small>Previous</small>Python API</a><a href="development.html"><small>Next</small>Development &amp; deployment</a></div><footer><span>From <a href="https://www.pyannote.ai">pyannoteAI</a>, with 💚.</span><span><a href="license.html">MIT licensed · free to use</a></span></footer></main><aside class="toc" aria-label="On this page"><h2>On this page</h2><div class="toc">
+<ul>
+<li><a href="#a-widget-is-blank">A widget is blank</a></li>
+<li><a href="#playback-does-not-start">Playback does not start</a></li>
+<li><a href="#gamepad-input-is-missing">Gamepad input is missing</a></li>
+<li><a href="#cursors-do-not-line-up">Cursors do not line up</a></li>
+<li><a href="#a-probability-plot-is-saturated">A probability plot is saturated</a></li>
+<li><a href="#non-wav-audio-fails">Non-WAV audio fails</a></li>
+<li><a href="#a-static-page-ignores-my-python-callback">A static page ignores my Python callback</a></li>
+<li><a href="#edits-disappear-on-reload">Edits disappear on reload</a></li>
+</ul>
+</div>
+</aside></div>
+<dialog id="search-dialog" aria-label="Search documentation"><div class="search-row"><input id="search-input" type="search" placeholder="Search widgets, guides, and API…" aria-label="Search query"><button id="search-close" aria-label="Close search">Esc</button></div><div id="search-results" aria-live="polite"></div></dialog>
+
+</body></html>

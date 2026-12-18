@@ -1,0 +1,1696 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/highlight.css"><script src="../assets/site.js" defer></script><title>ipyannote · htranscript</title></head><body class="embed-page"><p class="embed-caption">Interactive example · How Pyannote Untangles Overlapping Speech.</p>
+
+<!-- Load require.js. Delete this if your page already loads require.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js" crossorigin="anonymous"></script>
+
+<script type="application/vnd.jupyter.widget-state+json">
+{
+  "version_major": 2,
+  "version_minor": 0,
+  "state": {
+    "90d6fdd62c9d40b682e22267523ae410": {
+      "model_name": "AnyModel",
+      "model_module": "anywidget",
+      "model_module_version": "~0.11.*",
+      "state": {
+        "_anywidget_id": "ipyannote.utils.trait_inspector.TraitInspector",
+        "_css": ".ipyannote-trait-inspector{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;font:14px/1.55 system-ui,sans-serif;color:var(--ink, inherit)}.ipyannote-trait-inspector section{border:1px solid var(--line, #abb6b966);border-radius:12px;padding:16px;margin:0 0 16px}.ipyannote-trait-inspector .trait-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.ipyannote-trait-inspector h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;min-width:0;margin:0;font-size:16px;line-height:1.4}.ipyannote-trait-inspector h3 code{font:650 1em ui-monospace,monospace;background:none;padding:0;border:0}.ipyannote-trait-inspector small{font:13px ui-monospace,monospace;color:var(--muted, inherit)}.ipyannote-trait-inspector p{margin:6px 0}.ipyannote-trait-inspector .trait-live-value{position:relative;display:flex;align-items:center;gap:7px;white-space:nowrap;box-sizing:border-box;flex:none;max-width:55%;padding:6px 10px;background:var(--code, #80808012);border-radius:7px}.ipyannote-trait-inspector .trait-preview-wrapper{display:flex;align-items:center;align-self:stretch;min-width:0}.ipyannote-trait-inspector .trait-preview{display:block;overflow:hidden;text-overflow:ellipsis;font:13px/1.5 ui-monospace,monospace}.ipyannote-trait-inspector .trait-separator{flex:none;height:1.15em;margin:0 2px;border-left:1px solid currentColor;opacity:.28}.ipyannote-trait-inspector .trait-live-value strong{font-size:12px;color:var(--green, inherit)}.ipyannote-trait-inspector pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:12em;overflow:auto;font:13px/1.5 ui-monospace,monospace;color:inherit;margin:4px 0 0;padding:0;background:none;border:0}.ipyannote-trait-inspector pre.trait-full-value{position:absolute;z-index:4;right:0;top:calc(100% - 7px);margin:0;box-sizing:border-box;width:max-content;max-width:min(36rem,76vw);max-height:40vh;overflow:auto;overscroll-behavior:contain;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line, #8888);color:var(--ink, CanvasText);background:var(--bg, Canvas);border-radius:8px;box-shadow:0 6px 24px #0003}.ipyannote-trait-inspector pre.trait-full-value.above{top:auto;bottom:calc(100% - 7px)}.ipyannote-trait-inspector pre.trait-full-value[hidden]{display:none}.ipyannote-trait-inspector details{margin:8px 0;padding:0;border:0}.ipyannote-trait-inspector summary{font-size:13px;font-weight:500;cursor:pointer}.ipyannote-trait-inspector .trait-tip strong{margin-right:8px}.ipyannote-trait-inspector .trait-tip strong[role=img]{display:inline-block;width:1.4em;text-align:center;font-size:1.55em;font-weight:400;line-height:1.2;vertical-align:middle}.ipyannote-trait-inspector .trait-notebook{position:relative;display:flex;cursor:help}.ipyannote-trait-inspector .trait-tooltip{display:none;position:absolute;z-index:3;top:100%;right:-46px;box-sizing:border-box;width:min(230px,55vw);white-space:normal;padding:8px 10px;border-radius:6px;color:#fff;background:#25272b;font:13px/1.45 system-ui,sans-serif}.ipyannote-trait-inspector .trait-notebook:is(:hover,:focus) .trait-tooltip{display:block}.ipyannote-trait-inspector .trait-notebook svg{width:18px;height:20px;flex:none}.ipyannote-trait-inspector :is(input,select,textarea,button){box-sizing:border-box;max-width:100%;color:inherit;background:var(--code, #80808012);border:1px solid var(--muted, #838a90);padding:4px 6px;border-radius:5px;font:13px/1.5 ui-monospace,monospace}.ipyannote-trait-inspector select option{color:CanvasText;background:Canvas}.ipyannote-trait-inspector .trait-live-value :is(input,select){min-width:0;margin:0}.ipyannote-trait-inspector input[type=number]{width:8em;text-align:right}.ipyannote-trait-inspector input[type=checkbox]{width:18px;height:18px;cursor:pointer}.ipyannote-trait-inspector .trait-live-value.trait-colors{flex:0 1 auto;min-width:0;max-width:100%}.ipyannote-trait-inspector .trait-header:has(.trait-colors) h3{flex:none;max-width:100%}.ipyannote-trait-inspector .trait-palette{overflow-x:auto;text-overflow:clip}.ipyannote-trait-inspector .trait-palette label{display:inline;margin:0;font:inherit}.ipyannote-trait-inspector input[type=color]{width:32px;height:18px;vertical-align:middle;padding:0;cursor:pointer;border:0}.ipyannote-trait-inspector input[type=color]::-webkit-color-swatch-wrapper{padding:0}.ipyannote-trait-inspector input[type=color]::-webkit-color-swatch{border:0;border-radius:3px}.ipyannote-trait-inspector input[type=color]::-moz-color-swatch{border:0;border-radius:3px}.ipyannote-trait-inspector .trait-json textarea{display:block;width:100%;height:14em;resize:vertical;margin:8px 0}.ipyannote-trait-inspector .trait-json button{cursor:pointer;margin-right:8px}.ipyannote-trait-inspector .trait-json [role=alert]{color:light-dark(#ae2121,#ff9494)}@media (max-width: 540px){.ipyannote-trait-inspector .trait-header{flex-wrap:wrap}.ipyannote-trait-inspector .trait-live-value{max-width:100%;margin-left:auto}}\n",
+        "_dom_classes": [],
+        "_esm": "var $=new Map([[\"Mouse\",\"\"],[\"Keyboard\",\"\\u2328\\uFE0F\"],[\"Gamepad\",\"\\u{1F3AE}\"]]);function I(n,A=0){if(typeof n==\"string\")return n.length>160?n.slice(0,160)+\"\\u2026\":n;if(typeof n==\"number\")return Number.isFinite(n)?Number(n.toFixed(3)):String(n);if(Array.isArray(n)){if(A>=2)return`[${n.length} items]`;let m=n.slice(0,6).map(i=>I(i,A+1));return n.length>6&&m.push(`\\u2026 ${n.length-6} more`),m}if(n&&typeof n==\"object\"){let m=Object.entries(n);if(A>=2)return`{${m.length} entries}`;let i=Object.fromEntries(m.slice(0,6).map(([j,L])=>[j,I(L,A+1)]));return m.length>6&&(i[\"\\u2026\"]=`${m.length-6} more entries`),i}return n}function R(n){return n==null?\"None\":typeof n==\"boolean\"?n?\"True\":\"False\":JSON.stringify(I(n))}function F({model:n,el:A}){let m=document.createElement(\"div\");m.className=\"ipyannote-trait-inspector\";function i(e,c=\"\",l=\"\"){let o=document.createElement(e);return o.className=l,o.textContent=c,o}function j(e){let c=i(\"span\",\"\",\"trait-notebook\"),l=document.createElementNS(\"http://www.w3.org/2000/svg\",\"svg\");l.setAttribute(\"viewBox\",\"0 0 32 36\"),l.setAttribute(\"aria-hidden\",\"true\"),l.innerHTML='<path fill=\"#f37726\" d=\"M2 14C6 1 26 1 30 14C23 7 9 7 2 14M2 22C9 29 23 29 30 22C26 35 6 35 2 22\"/><g fill=\"#929292\"><circle cx=\"24\" cy=\"3\" r=\"2.5\"/><circle cx=\"5\" cy=\"5\" r=\"1.7\"/><circle cx=\"8\" cy=\"32\" r=\"3\"/></g>';let o=\"Changing this value only works in a live Jupyter notebook. \"+e;return c.tabIndex=0,c.setAttribute(\"role\",\"img\"),c.setAttribute(\"aria-label\",o),c.append(l,i(\"span\",o,\"trait-tooltip\")),c}function L(e,c){let l=i(\"pre\",\"\",\"trait-full-value\");l.tabIndex=0,l.setAttribute(\"aria-label\",\"Full value of \"+(e.title??e.name));let o=i(\"div\",\"\",\"trait-preview-wrapper\");o.append(c,l),o.tabIndex=0,o.setAttribute(\"aria-label\",\"Live value of \"+(e.title??e.name));let s=!1,g=()=>{if(e.editor?.kind!==\"colors\"&&!s&&c.scrollWidth<=c.clientWidth)return;let d=n.get(e.field);l.textContent=typeof d==\"string\"?d:JSON.stringify(d,null,2),l.classList.toggle(\"above\",o.getBoundingClientRect().bottom>window.innerHeight/2),l.hidden=!1},b=()=>{l.hidden=!0,l.textContent=\"\"};return b(),o.onmouseenter=g,o.onmouseleave=()=>{o.contains(document.activeElement)||b()},o.addEventListener(\"focusin\",d=>{d.target===o&&g()}),o.addEventListener(\"focusout\",d=>{o.contains(d.relatedTarget)||b()}),o.onkeydown=d=>{d.key===\"Escape\"&&(o.focus(),b())},{wrapper:o,update(d){e.editor?.kind!==\"colors\"&&(c.textContent=d),s=d.includes(\"\\u2026\")||/\\[\\d+ items\\]|\\{\\d+ entries\\}/.test(d),l.hidden||g()}}}function H(e,c,l,o){let s=e.editor;if(!s||e.read_only)return()=>{};let g=t=>n.get(\"rows\").find(a=>a.name===t)?.field,b=t=>n.get(g(t)??\"\"),d=(t,a)=>{let r=g(t);r&&n.set(r,a)},v=t=>{if(e.name===\"active_segment_id\"){let a=b(\"segments\")??[];d(\"segments\",a.map(r=>({...r,active:r.id===t})))}n.set(e.field,t),n.save_changes()},N=\"Edit \"+(e.title??e.name);if(s.kind===\"toggle\"||s.kind===\"number\"){let t=i(\"input\");t.setAttribute(\"aria-label\",N);let a=s.kind===\"toggle\";t.type=a?\"checkbox\":\"number\",a||(t.required=!0,t.step=\"any\",s.min!=null&&(t.min=String(s.min)),s.max!=null&&(t.max=String(s.max)),[\"Integer\",\"Int\",\"CInt\"].includes(e.type)&&(t.step=\"1\"));let r=()=>{a?t.checked=!!n.get(e.field):document.activeElement!==t&&(t.value=R(n.get(e.field)))};return t.onchange=()=>{t.reportValidity()&&v(a?t.checked:t.valueAsNumber)},t.onkeydown=f=>{!a&&f.key===\"Enter\"&&t.reportValidity()&&t.blur()},t.onblur=r,c.append(t),r}if(s.kind===\"choice\"){let t=i(\"select\");t.setAttribute(\"aria-label\",N),c.append(t);let a=[],r=()=>{let p=s.source&&b(s.source);s.source===\"labels\"?a=[null,...Object.keys(p??{})]:s.source===\"segments\"?a=[null,...(p??[]).map(h=>h.id)]:a=s.values??p??[],t.replaceChildren(...a.map(h=>i(\"option\",String(h??\"None\")))),t.selectedIndex=a.indexOf(n.get(e.field))};t.onchange=()=>v(a[t.selectedIndex]);let f=s.source&&g(s.source);return f&&(n.on(`change:${f}`,r),C.push(()=>n.off(`change:${f}`,r))),r}if(s.kind===\"colors\")return o.classList.add(\"trait-palette\"),()=>{let t=n.get(e.field);o.replaceChildren(\"{\"),Object.entries(t).forEach(([a,r],f)=>{f&&o.append(\", \");let p=i(\"label\",JSON.stringify(a)+\": \"),h=i(\"input\");h.type=\"color\",h.setAttribute(\"aria-label\",\"Edit color for \"+a),h.value=r,h.onchange=()=>v({...t,[a]:h.value}),p.append(h),o.append(p)}),o.append(\"}\")};let y=i(\"details\",\"\",\"trait-json\"),k=i(\"textarea\");k.setAttribute(\"aria-label\",N),k.spellcheck=!1;let E=i(\"p\");E.setAttribute(\"role\",\"alert\");let u=i(\"button\",\"Apply\"),x=i(\"button\",\"Cancel\");u.type=x.type=\"button\",y.append(i(\"summary\",\"Edit JSON\"),k,u,x,E),l.append(y);let w;return y.ontoggle=()=>{y.open&&(w=n.get(e.field),k.value=JSON.stringify(w,null,2),E.textContent=\"\")},x.onclick=()=>{y.open=!1},u.onclick=()=>{try{if(w!==n.get(e.field))throw Error(\"The widget changed. Close and reopen the editor to see its latest value.\");let t=JSON.parse(k.value),a=r=>typeof r==\"number\"&&Number.isFinite(r);if(e.name===\"time_series\"){if(!t||Array.isArray(t)||typeof t!=\"object\"||!Object.keys(t).length||!Object.values(t).every(r=>Array.isArray(r)&&r.length&&r.every(f=>f===null||a(f)&&f>=0&&f<=1)))throw Error(\"Use named arrays of scores from 0 to 1, with null for missing samples.\")}else if(Array.isArray(t))if(e.name===\"allowed_speed_rates\"){if(!t.includes(b(\"playback_rate\"))||!t.every(r=>a(r)&&r>0&&r<=4))throw Error(\"Use positive speeds up to 4 and include the current speed.\")}else if(e.name===\"markers\")t.forEach((r,f)=>{if(!r||!a(r.time)||r.time<0||r.time>(s.max??1/0))throw Error(\"Use marker times within the recording.\");if(r.id??=\"marker-\"+f,r.color??=\"#e11d48\",r.label??=\"\",![r.id,r.color,r.label].every(p=>typeof p==\"string\"))throw Error(\"Use strings for id, color and label.\")});else{let r=e.name===\"segments\",f=new Set;t.forEach((p,h)=>{if(!p||!a(p.start)||!a(p.end)||p.start<0||p.end<=p.start||p.end>(s.max??1/0))throw Error(\"Use increasing start and end times within the recording.\");if(r){if(p.id??=\"segment-\"+h,typeof p.id!=\"string\"||f.has(p.id)||typeof p.label!=\"string\")throw Error(\"Each segment needs a unique string id and a label.\");f.add(p.id),p.active=p.id===b(\"active_segment_id\")}else if(typeof p.text!=\"string\"||typeof p.speaker!=\"string\")throw Error(\"Include text and speaker strings for each transcript entry.\")}),r&&!f.has(b(\"active_segment_id\"))&&d(\"active_segment_id\",null)}else throw Error(\"Enter a JSON array.\");v(t),y.open=!1}catch(t){E.textContent=String(t)}},()=>{}}let C=[];function O(e,c,l){c.split(/<kbd>([^<>]+)<\\/kbd>/g).forEach((o,s)=>{if(s%2===0){e.append(o);return}let g=i(\"kbd\",o);l===\"Gamepad\"&&(o===\"left stick\"||o===\"right stick\")&&(g.title=o,g.setAttribute(\"role\",\"img\"),g.setAttribute(\"aria-label\",o),g.className=o===\"left stick\"?\"stick-left\":\"stick-right\",g.replaceChildren(i(\"span\",\"\\u{1F579}\\uFE0F\"),i(\"span\",\"\\u{1F579}\\uFE0F\"))),e.append(g)})}function _(){C.forEach(e=>e()),C=[],m.replaceChildren();for(let e of n.get(\"rows\")){let c=i(\"section\");c.dataset.trait=e.name;let l=i(\"h3\");l.append(i(\"code\",e.title??e.name),i(\"small\",e.type));let o=i(\"div\",\"\",\"trait-header\"),s=i(\"div\",\"\",\"trait-live-value\"),g=i(\"span\",\"\",\"trait-preview\");s.append(i(\"strong\",\"Live value\")),!e.editor&&e.availability&&s.append(j(e.availability));let b=i(\"span\",\"\",\"trait-separator\");b.setAttribute(\"aria-hidden\",\"true\"),s.append(b),e.editor?.kind===\"colors\"&&s.classList.add(\"trait-colors\");let d=!e.editor||[\"json\",\"colors\",\"toggle\"].includes(e.editor.kind)?L(e,g):null;d&&s.append(d.wrapper),o.append(l,s),c.append(o),e.description&&c.append(i(\"p\",e.description));let v=e.example?i(\"details\"):null;v&&(v.append(i(\"summary\",\"Example value\"),i(\"pre\",e.example)),c.append(v));for(let[u,x]of Object.entries(e.interactions??{})){let w=i(\"p\",\"\",\"trait-tip\");u===\"Gamepad\"&&w.classList.add(\"trait-gamepad\");let t=$.get(u),a=i(\"strong\",t??u);if(t!==void 0&&(a.title=u,a.setAttribute(\"role\",\"img\"),a.setAttribute(\"aria-label\",u)),w.append(a),x.includes(`\n`)){let r=i(\"span\",\"\",\"trait-bindings\");for(let f of x.split(`\n`)){let[p,h]=f.split(\" \\u2014 \"),[J,M]=p.split(\" + \"),S=i(\"span\",\"\",\"shortcut-row\"),T=i(\"span\"),z=i(\"span\");O(T,J,u),M&&O(z,\"+ \"+M,u),S.append(T,z,i(\"span\",h)),r.append(S)}w.append(r)}else O(w,x,u);c.append(w)}let N=H(e,s,c,g);m.append(c);let y=0,k=()=>{let u=n.get(e.field),x=R(u);if(d?.update(x),N(),v){let w=u==null||u===\"\"||x===\"[]\"||x===\"{}\";v.hidden=!w&&!x.includes(\"\\u2026\")}},E=()=>{y||(y=requestAnimationFrame(()=>{y=0,k()}))};k(),n.on(`change:${e.field}`,E),C.push(()=>{n.off(`change:${e.field}`,E),y&&cancelAnimationFrame(y)})}}return _(),n.on(\"change:rows\",_),A.append(m),()=>{C.forEach(e=>e()),n.off(\"change:rows\",_),m.remove()}}var B={render:F};export{B as default};\n",
+        "_links": [
+          "IPY_MODEL_56b33ca0ce6248e2a0c33748238655c5",
+          "IPY_MODEL_346fee7673824523b87a0e2ba673ecfc",
+          "IPY_MODEL_beb3bc2cd4c24800981c02b2fca7d32d",
+          "IPY_MODEL_1f7687f4011c4e538cafe156509e2233",
+          "IPY_MODEL_56be278823964f7287df9fb5f4f827a0"
+        ],
+        "_model_module": "anywidget",
+        "_model_module_version": "~0.11.*",
+        "_model_name": "AnyModel",
+        "_view_count": null,
+        "_view_module": "anywidget",
+        "_view_module_version": "~0.11.*",
+        "_view_name": "AnyView",
+        "layout": "IPY_MODEL_806789f59d0b452bb958ffeb9c880c50",
+        "rows": [
+          {
+            "name": "current_time",
+            "field": "value_0",
+            "type": "Float",
+            "description": "Playhead position in seconds. Read the current position or assign a value to seek linked views.",
+            "editor": {
+              "kind": "number",
+              "min": 0,
+              "max": 30
+            },
+            "interactions": {
+              "In this demo": "The playhead follows the selected word. This transcript has no audio attached.",
+              "Mouse": "Click a word to move to its start time."
+            },
+            "example": "12.5",
+            "availability": "",
+            "read_only": false,
+            "title": "widget.current_time"
+          },
+          {
+            "name": "labels",
+            "field": "value_1",
+            "type": "Dict",
+            "description": "Mapping from label names to CSS colors. This trait holds a dictionary, not the Labels widget accepted by constructors.",
+            "editor": {
+              "kind": "colors"
+            },
+            "interactions": {},
+            "example": "{\"SPEAKER_00\": \"#008b61\"}",
+            "availability": "",
+            "read_only": false,
+            "title": "widget.labels"
+          },
+          {
+            "name": "scroll_left",
+            "field": "value_2",
+            "type": "Float",
+            "description": "Horizontal transcript scroll position in pixels, rather than seconds.",
+            "editor": {
+              "kind": "number",
+              "min": 0
+            },
+            "interactions": {
+              "Mouse": "Scroll horizontally along the transcript."
+            },
+            "example": "120.0",
+            "availability": "",
+            "read_only": false,
+            "title": "widget.scroll_left"
+          },
+          {
+            "name": "transcript",
+            "field": "value_3",
+            "type": "List",
+            "description": "Timed entries with start, end, speaker, and text; optional status and source fields describe alignment results. Times are in seconds. Replace the list to update the transcript.",
+            "editor": {
+              "kind": "json",
+              "max": 30
+            },
+            "interactions": {},
+            "example": "[{\"start\": 1.0, \"end\": 1.4, \"speaker\": \"SPEAKER_00\", \"text\": \"Hello\"}]",
+            "availability": "",
+            "read_only": false,
+            "title": "widget.transcript"
+          },
+          {
+            "name": "width",
+            "field": "value_4",
+            "type": "Unicode",
+            "description": "Horizontal transcript width as a CSS size, such as \"100%\" or \"600px\".",
+            "editor": {
+              "kind": "choice",
+              "values": [
+                "50%",
+                "75%",
+                "100%"
+              ]
+            },
+            "interactions": {},
+            "example": "\"100%\"",
+            "availability": "",
+            "read_only": false,
+            "title": "widget.width"
+          }
+        ],
+        "tabbable": null,
+        "tooltip": null,
+        "value_0": 0.0,
+        "value_1": {},
+        "value_2": 0.0,
+        "value_3": [
+          {
+            "start": 0.125,
+            "end": 0.205,
+            "speaker": "SPEAKER_00",
+            "text": "So"
+          },
+          {
+            "start": 0.365,
+            "end": 0.605,
+            "speaker": "SPEAKER_00",
+            "text": "picture"
+          },
+          {
+            "start": 0.765,
+            "end": 0.925,
+            "speaker": "SPEAKER_00",
+            "text": "like"
+          },
+          {
+            "start": 0.925,
+            "end": 1.085,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 1.085,
+            "end": 1.485,
+            "speaker": "SPEAKER_00",
+            "text": "typical"
+          },
+          {
+            "start": 1.485,
+            "end": 1.885,
+            "speaker": "SPEAKER_00",
+            "text": "Tuesday"
+          },
+          {
+            "start": 2.045,
+            "end": 2.365,
+            "speaker": "SPEAKER_00",
+            "text": "morning"
+          },
+          {
+            "start": 2.365,
+            "end": 2.765,
+            "speaker": "SPEAKER_00",
+            "text": "meeting,"
+          },
+          {
+            "start": 3.005,
+            "end": 3.245,
+            "speaker": "SPEAKER_00",
+            "text": "right?"
+          },
+          {
+            "start": 3.385,
+            "end": 3.465,
+            "speaker": "SPEAKER_01",
+            "text": "Oh"
+          },
+          {
+            "start": 3.625,
+            "end": 3.705,
+            "speaker": "SPEAKER_01",
+            "text": "yeah,"
+          },
+          {
+            "start": 3.865,
+            "end": 4.105,
+            "speaker": "SPEAKER_01",
+            "text": "coffee"
+          },
+          {
+            "start": 4.185,
+            "end": 4.345,
+            "speaker": "SPEAKER_01",
+            "text": "cubs"
+          },
+          {
+            "start": 4.425,
+            "end": 4.665,
+            "speaker": "SPEAKER_01",
+            "text": "everywhere."
+          },
+          {
+            "start": 4.865,
+            "end": 5.505,
+            "speaker": "SPEAKER_00",
+            "text": "Exactly."
+          },
+          {
+            "start": 5.745,
+            "end": 6.145,
+            "speaker": "SPEAKER_00",
+            "text": "You've"
+          },
+          {
+            "start": 6.145,
+            "end": 6.305,
+            "speaker": "SPEAKER_00",
+            "text": "got"
+          },
+          {
+            "start": 6.385,
+            "end": 6.625,
+            "speaker": "SPEAKER_00",
+            "text": "um"
+          },
+          {
+            "start": 6.705,
+            "end": 7.105,
+            "speaker": "SPEAKER_00",
+            "text": "maybe"
+          },
+          {
+            "start": 7.105,
+            "end": 7.425,
+            "speaker": "SPEAKER_00",
+            "text": "four"
+          },
+          {
+            "start": 7.425,
+            "end": 7.585,
+            "speaker": "SPEAKER_00",
+            "text": "people"
+          },
+          {
+            "start": 7.585,
+            "end": 7.745,
+            "speaker": "SPEAKER_00",
+            "text": "in"
+          },
+          {
+            "start": 7.745,
+            "end": 7.825,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 7.825,
+            "end": 7.985,
+            "speaker": "SPEAKER_00",
+            "text": "room"
+          },
+          {
+            "start": 8.145,
+            "end": 8.305,
+            "speaker": "SPEAKER_00",
+            "text": "and"
+          },
+          {
+            "start": 8.305,
+            "end": 8.545,
+            "speaker": "SPEAKER_00",
+            "text": "two"
+          },
+          {
+            "start": 8.545,
+            "end": 8.705,
+            "speaker": "SPEAKER_00",
+            "text": "on"
+          },
+          {
+            "start": 8.705,
+            "end": 8.865,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 8.865,
+            "end": 9.105,
+            "speaker": "SPEAKER_00",
+            "text": "video"
+          },
+          {
+            "start": 9.105,
+            "end": 9.505,
+            "speaker": "SPEAKER_00",
+            "text": "call,"
+          },
+          {
+            "start": 9.765,
+            "end": 10.005,
+            "speaker": "SPEAKER_00",
+            "text": "someone"
+          },
+          {
+            "start": 10.005,
+            "end": 10.165,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 10.165,
+            "end": 10.565,
+            "speaker": "SPEAKER_00",
+            "text": "pitching"
+          },
+          {
+            "start": 10.565,
+            "end": 10.725,
+            "speaker": "SPEAKER_00",
+            "text": "an"
+          },
+          {
+            "start": 10.725,
+            "end": 11.125,
+            "speaker": "SPEAKER_00",
+            "text": "idea,"
+          },
+          {
+            "start": 11.205,
+            "end": 11.365,
+            "speaker": "SPEAKER_00",
+            "text": "and"
+          },
+          {
+            "start": 11.365,
+            "end": 11.525,
+            "speaker": "SPEAKER_00",
+            "text": "then"
+          },
+          {
+            "start": 11.525,
+            "end": 11.765,
+            "speaker": "SPEAKER_00",
+            "text": "someone"
+          },
+          {
+            "start": 11.765,
+            "end": 12.005,
+            "speaker": "SPEAKER_00",
+            "text": "else"
+          },
+          {
+            "start": 12.005,
+            "end": 12.565,
+            "speaker": "SPEAKER_00",
+            "text": "interrupts"
+          },
+          {
+            "start": 12.565,
+            "end": 12.725,
+            "speaker": "SPEAKER_00",
+            "text": "to"
+          },
+          {
+            "start": 12.725,
+            "end": 13.285,
+            "speaker": "SPEAKER_00",
+            "text": "agree."
+          },
+          {
+            "start": 13.065,
+            "end": 13.145,
+            "speaker": "SPEAKER_01",
+            "text": "Or"
+          },
+          {
+            "start": 13.305,
+            "end": 13.385,
+            "speaker": "SPEAKER_01",
+            "text": "just"
+          },
+          {
+            "start": 13.385,
+            "end": 13.705,
+            "speaker": "SPEAKER_01",
+            "text": "talks"
+          },
+          {
+            "start": 13.705,
+            "end": 13.865,
+            "speaker": "SPEAKER_01",
+            "text": "right"
+          },
+          {
+            "start": 13.865,
+            "end": 14.025,
+            "speaker": "SPEAKER_01",
+            "text": "over"
+          },
+          {
+            "start": 14.025,
+            "end": 14.185,
+            "speaker": "SPEAKER_01",
+            "text": "them."
+          },
+          {
+            "start": 14.185,
+            "end": 14.585,
+            "speaker": "SPEAKER_00",
+            "text": "Right."
+          },
+          {
+            "start": 14.745,
+            "end": 14.825,
+            "speaker": "SPEAKER_00",
+            "text": "And"
+          },
+          {
+            "start": 15.065,
+            "end": 15.225,
+            "speaker": "SPEAKER_00",
+            "text": "the"
+          },
+          {
+            "start": 15.225,
+            "end": 15.385,
+            "speaker": "SPEAKER_00",
+            "text": "third"
+          },
+          {
+            "start": 15.545,
+            "end": 15.785,
+            "speaker": "SPEAKER_00",
+            "text": "person"
+          },
+          {
+            "start": 15.785,
+            "end": 16.025,
+            "speaker": "SPEAKER_00",
+            "text": "clears"
+          },
+          {
+            "start": 16.185,
+            "end": 16.345,
+            "speaker": "SPEAKER_00",
+            "text": "their"
+          },
+          {
+            "start": 16.345,
+            "end": 16.585,
+            "speaker": "SPEAKER_00",
+            "text": "throat"
+          },
+          {
+            "start": 16.665,
+            "end": 16.825,
+            "speaker": "SPEAKER_00",
+            "text": "and"
+          },
+          {
+            "start": 16.825,
+            "end": 17.225,
+            "speaker": "SPEAKER_00",
+            "text": "suddenly"
+          },
+          {
+            "start": 17.225,
+            "end": 17.465,
+            "speaker": "SPEAKER_00",
+            "text": "everyone"
+          },
+          {
+            "start": 17.465,
+            "end": 17.625,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 17.625,
+            "end": 18.105,
+            "speaker": "SPEAKER_00",
+            "text": "laughing"
+          },
+          {
+            "start": 18.105,
+            "end": 18.265,
+            "speaker": "SPEAKER_00",
+            "text": "over"
+          },
+          {
+            "start": 18.265,
+            "end": 18.505,
+            "speaker": "SPEAKER_00",
+            "text": "each"
+          },
+          {
+            "start": 18.505,
+            "end": 18.665,
+            "speaker": "SPEAKER_00",
+            "text": "other."
+          },
+          {
+            "start": 19.085,
+            "end": 19.405,
+            "speaker": "SPEAKER_00",
+            "text": "For"
+          },
+          {
+            "start": 19.405,
+            "end": 19.485,
+            "speaker": "SPEAKER_00",
+            "text": "you,"
+          },
+          {
+            "start": 19.645,
+            "end": 19.805,
+            "speaker": "SPEAKER_00",
+            "text": "as"
+          },
+          {
+            "start": 19.805,
+            "end": 19.885,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 19.885,
+            "end": 20.125,
+            "speaker": "SPEAKER_00",
+            "text": "human"
+          },
+          {
+            "start": 20.205,
+            "end": 20.365,
+            "speaker": "SPEAKER_00",
+            "text": "in"
+          },
+          {
+            "start": 20.365,
+            "end": 20.525,
+            "speaker": "SPEAKER_00",
+            "text": "that"
+          },
+          {
+            "start": 20.525,
+            "end": 20.765,
+            "speaker": "SPEAKER_00",
+            "text": "room,"
+          },
+          {
+            "start": 20.925,
+            "end": 21.325,
+            "speaker": "SPEAKER_00",
+            "text": "following"
+          },
+          {
+            "start": 21.325,
+            "end": 21.485,
+            "speaker": "SPEAKER_00",
+            "text": "that"
+          },
+          {
+            "start": 21.485,
+            "end": 22.045,
+            "speaker": "SPEAKER_00",
+            "text": "conversation"
+          },
+          {
+            "start": 21.965,
+            "end": 22.205,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 22.385,
+            "end": 22.545,
+            "speaker": "SPEAKER_00",
+            "text": "you"
+          },
+          {
+            "start": 22.545,
+            "end": 22.625,
+            "speaker": "SPEAKER_00",
+            "text": "know,"
+          },
+          {
+            "start": 22.705,
+            "end": 22.945,
+            "speaker": "SPEAKER_00",
+            "text": "it's"
+          },
+          {
+            "start": 22.945,
+            "end": 23.345,
+            "speaker": "SPEAKER_00",
+            "text": "effortless."
+          },
+          {
+            "start": 23.425,
+            "end": 23.585,
+            "speaker": "SPEAKER_00",
+            "text": "You"
+          },
+          {
+            "start": 23.585,
+            "end": 23.745,
+            "speaker": "SPEAKER_00",
+            "text": "know"
+          },
+          {
+            "start": 23.745,
+            "end": 24.225,
+            "speaker": "SPEAKER_00",
+            "text": "exactly"
+          },
+          {
+            "start": 24.065,
+            "end": 24.305,
+            "speaker": "SPEAKER_00",
+            "text": "who"
+          },
+          {
+            "start": 24.305,
+            "end": 24.545,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 24.545,
+            "end": 24.705,
+            "speaker": "SPEAKER_00",
+            "text": "who."
+          },
+          {
+            "start": 24.805,
+            "end": 25.045,
+            "speaker": "SPEAKER_01",
+            "text": "Yeah."
+          },
+          {
+            "start": 25.125,
+            "end": 25.285,
+            "speaker": "SPEAKER_01",
+            "text": "We"
+          },
+          {
+            "start": 25.285,
+            "end": 25.445,
+            "speaker": "SPEAKER_01",
+            "text": "just"
+          },
+          {
+            "start": 25.445,
+            "end": 25.765,
+            "speaker": "SPEAKER_01",
+            "text": "filter"
+          },
+          {
+            "start": 25.765,
+            "end": 25.925,
+            "speaker": "SPEAKER_01",
+            "text": "it"
+          },
+          {
+            "start": 25.925,
+            "end": 26.085,
+            "speaker": "SPEAKER_01",
+            "text": "out"
+          },
+          {
+            "start": 26.085,
+            "end": 26.485,
+            "speaker": "SPEAKER_01",
+            "text": "automatically."
+          },
+          {
+            "start": 26.785,
+            "end": 27.185,
+            "speaker": "SPEAKER_00",
+            "text": "Right."
+          },
+          {
+            "start": 27.985,
+            "end": 28.225,
+            "speaker": "SPEAKER_00",
+            "text": "But"
+          },
+          {
+            "start": 28.225,
+            "end": 28.385,
+            "speaker": "SPEAKER_00",
+            "text": "for"
+          },
+          {
+            "start": 28.385,
+            "end": 28.625,
+            "speaker": "SPEAKER_00",
+            "text": "an"
+          },
+          {
+            "start": 28.625,
+            "end": 29.105,
+            "speaker": "SPEAKER_00",
+            "text": "AI,"
+          },
+          {
+            "start": 29.465,
+            "end": 29.705,
+            "speaker": "SPEAKER_00",
+            "text": "that"
+          },
+          {
+            "start": 29.705,
+            "end": 30.0,
+            "speaker": "SPEAKER_00",
+            "text": "chaotic"
+          }
+        ],
+        "value_4": "100%"
+      }
+    },
+    "56b33ca0ce6248e2a0c33748238655c5": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_0bcd442490054d71b77d65237e20cc29",
+          "current_time"
+        ],
+        "target": [
+          "IPY_MODEL_90d6fdd62c9d40b682e22267523ae410",
+          "value_0"
+        ]
+      }
+    },
+    "0bcd442490054d71b77d65237e20cc29": {
+      "model_name": "AnyModel",
+      "model_module": "anywidget",
+      "model_module_version": "~0.11.*",
+      "state": {
+        "_anywidget_id": "ipyannote.blocks.htranscript.HTranscript",
+        "_css": ".ipyannote-transcript .transcript-segment{background-color:var(--speaker-color);color:var(--speaker-text-color)}.ipyannote-transcript .transcript-segment.future{background-color:color-mix(in srgb,var(--speaker-color) 25%,transparent);color:inherit}.ipyannote-transcript .transcript-segment.active{font-weight:700;outline:2px solid currentColor;outline-offset:-2px}.horizontal-displayer{display:flex;gap:10px;position:relative}.horizontal-displayer .transcript-segment{display:flex;align-items:center;padding:5px;font-family:monospace}.horizontal-displayer .transcript-segment:hover{cursor:pointer}.horizontal-displayer .transcript-segment.deletion{border-top:10px solid rgb(255,170,0)}.horizontal-displayer .transcript-segment.hypothesis.deletion{visibility:hidden}.horizontal-displayer .transcript-segment.insertion{border-top:10px solid rgb(170,0,255)}.horizontal-displayer .transcript-segment.reference.insertion{visibility:hidden}.horizontal-displayer .transcript-segment.substitution{border-top:10px solid rgb(255,0,0)}\n",
+        "_dom_classes": [],
+        "_esm": "var x=e=>{let i=/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.exec(e);if(!i)return null;let t=i[1];return t.length===3&&(t=t.split(\"\").map(o=>o+o).join(\"\")),\"#\"+t},b=e=>{let i=x(e);if(!i)return!1;let t=parseInt(i.slice(1),16),o=t>>16&255,u=t>>8&255,h=t&255;return .2126*o+.7152*u+.0722*h>128};function _({model:e,el:i}){let t=document.createElement(\"div\");t.tabIndex=-1,t.classList.add(\"horizontal-displayer\"),t.style.height=\"50px\",t.style.width=e.get(\"width\"),t.style.overflowX=\"auto\",t.addEventListener(\"scroll\",()=>{e.set(\"scroll_left\",t.scrollLeft),e.save_changes()});function o(){let r={...e.get(\"labels\")},l=e.get(\"transcript\");for(;t.firstChild;)t.removeChild(t.firstChild);l.forEach(s=>{let n=document.createElement(\"div\");n.textContent=s.text,n.style.whiteSpace=\"nowrap\",n.setAttribute(\"data-start\",s.start.toString()),n.setAttribute(\"data-end\",s.end.toString()),n.classList.add(\"transcript-segment\"),n.classList.add(`${s.source}`),n.classList.add(`${s.status}`);let d=s.speaker,p=r[d]?r[d]:\"#ffffff\";n.style.setProperty(\"--speaker-color\",p),n.style.setProperty(\"--speaker-text-color\",b(p)?\"#000000\":\"#ffffff\"),t.appendChild(n),n.addEventListener(\"click\",()=>{e.set(\"current_time\",s.start),e.save_changes()})})}function u(r,l){let n=r.offsetLeft+r.offsetWidth/2-l.clientWidth/2;l.scrollTo({left:n,behavior:\"auto\"})}function h(){t.scrollTo({left:e.get(\"scroll_left\")})}let c=null;function f(){let r=e.get(\"current_time\"),l=t.querySelectorAll(\"div\"),s=null,n=null,d=1/0;l.forEach(a=>{let g=parseFloat(a.getAttribute(\"data-start\")||\"0\"),m=parseFloat(a.getAttribute(\"data-end\")||\"0\"),y=Math.max(g-r,r-m,0);y<d&&(d=y,n=a),a.classList.toggle(\"future\",r<g),r>=g&&r<m?(a.classList.add(\"active\"),s=a):a.classList.remove(\"active\")});let p=s??n;p!==c&&(c=p,c&&u(c,t))}return e.on(\"change:transcript\",()=>{o(),f()}),e.on(\"change:labels\",()=>{o(),f()}),o(),e.on(\"change:current_time\",f),e.on(\"change:scroll_left\",h),e.on(\"change:width\",()=>{t.style.width=e.get(\"width\")}),i.classList.add(\"ipyannote\",\"ipyannote-transcript\"),i.appendChild(t),f(),()=>{}}var z={render:_};export{z as default};\n",
+        "_model_module": "anywidget",
+        "_model_module_version": "~0.11.*",
+        "_model_name": "AnyModel",
+        "_view_count": null,
+        "_view_module": "anywidget",
+        "_view_module_version": "~0.11.*",
+        "_view_name": "AnyView",
+        "current_time": 0.0,
+        "labels": {},
+        "layout": "IPY_MODEL_195dfb2900f9465cada9e04e17dba9ab",
+        "scroll_left": 0.0,
+        "tabbable": null,
+        "tooltip": null,
+        "transcript": [
+          {
+            "start": 0.125,
+            "end": 0.205,
+            "speaker": "SPEAKER_00",
+            "text": "So"
+          },
+          {
+            "start": 0.365,
+            "end": 0.605,
+            "speaker": "SPEAKER_00",
+            "text": "picture"
+          },
+          {
+            "start": 0.765,
+            "end": 0.925,
+            "speaker": "SPEAKER_00",
+            "text": "like"
+          },
+          {
+            "start": 0.925,
+            "end": 1.085,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 1.085,
+            "end": 1.485,
+            "speaker": "SPEAKER_00",
+            "text": "typical"
+          },
+          {
+            "start": 1.485,
+            "end": 1.885,
+            "speaker": "SPEAKER_00",
+            "text": "Tuesday"
+          },
+          {
+            "start": 2.045,
+            "end": 2.365,
+            "speaker": "SPEAKER_00",
+            "text": "morning"
+          },
+          {
+            "start": 2.365,
+            "end": 2.765,
+            "speaker": "SPEAKER_00",
+            "text": "meeting,"
+          },
+          {
+            "start": 3.005,
+            "end": 3.245,
+            "speaker": "SPEAKER_00",
+            "text": "right?"
+          },
+          {
+            "start": 3.385,
+            "end": 3.465,
+            "speaker": "SPEAKER_01",
+            "text": "Oh"
+          },
+          {
+            "start": 3.625,
+            "end": 3.705,
+            "speaker": "SPEAKER_01",
+            "text": "yeah,"
+          },
+          {
+            "start": 3.865,
+            "end": 4.105,
+            "speaker": "SPEAKER_01",
+            "text": "coffee"
+          },
+          {
+            "start": 4.185,
+            "end": 4.345,
+            "speaker": "SPEAKER_01",
+            "text": "cubs"
+          },
+          {
+            "start": 4.425,
+            "end": 4.665,
+            "speaker": "SPEAKER_01",
+            "text": "everywhere."
+          },
+          {
+            "start": 4.865,
+            "end": 5.505,
+            "speaker": "SPEAKER_00",
+            "text": "Exactly."
+          },
+          {
+            "start": 5.745,
+            "end": 6.145,
+            "speaker": "SPEAKER_00",
+            "text": "You've"
+          },
+          {
+            "start": 6.145,
+            "end": 6.305,
+            "speaker": "SPEAKER_00",
+            "text": "got"
+          },
+          {
+            "start": 6.385,
+            "end": 6.625,
+            "speaker": "SPEAKER_00",
+            "text": "um"
+          },
+          {
+            "start": 6.705,
+            "end": 7.105,
+            "speaker": "SPEAKER_00",
+            "text": "maybe"
+          },
+          {
+            "start": 7.105,
+            "end": 7.425,
+            "speaker": "SPEAKER_00",
+            "text": "four"
+          },
+          {
+            "start": 7.425,
+            "end": 7.585,
+            "speaker": "SPEAKER_00",
+            "text": "people"
+          },
+          {
+            "start": 7.585,
+            "end": 7.745,
+            "speaker": "SPEAKER_00",
+            "text": "in"
+          },
+          {
+            "start": 7.745,
+            "end": 7.825,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 7.825,
+            "end": 7.985,
+            "speaker": "SPEAKER_00",
+            "text": "room"
+          },
+          {
+            "start": 8.145,
+            "end": 8.305,
+            "speaker": "SPEAKER_00",
+            "text": "and"
+          },
+          {
+            "start": 8.305,
+            "end": 8.545,
+            "speaker": "SPEAKER_00",
+            "text": "two"
+          },
+          {
+            "start": 8.545,
+            "end": 8.705,
+            "speaker": "SPEAKER_00",
+            "text": "on"
+          },
+          {
+            "start": 8.705,
+            "end": 8.865,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 8.865,
+            "end": 9.105,
+            "speaker": "SPEAKER_00",
+            "text": "video"
+          },
+          {
+            "start": 9.105,
+            "end": 9.505,
+            "speaker": "SPEAKER_00",
+            "text": "call,"
+          },
+          {
+            "start": 9.765,
+            "end": 10.005,
+            "speaker": "SPEAKER_00",
+            "text": "someone"
+          },
+          {
+            "start": 10.005,
+            "end": 10.165,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 10.165,
+            "end": 10.565,
+            "speaker": "SPEAKER_00",
+            "text": "pitching"
+          },
+          {
+            "start": 10.565,
+            "end": 10.725,
+            "speaker": "SPEAKER_00",
+            "text": "an"
+          },
+          {
+            "start": 10.725,
+            "end": 11.125,
+            "speaker": "SPEAKER_00",
+            "text": "idea,"
+          },
+          {
+            "start": 11.205,
+            "end": 11.365,
+            "speaker": "SPEAKER_00",
+            "text": "and"
+          },
+          {
+            "start": 11.365,
+            "end": 11.525,
+            "speaker": "SPEAKER_00",
+            "text": "then"
+          },
+          {
+            "start": 11.525,
+            "end": 11.765,
+            "speaker": "SPEAKER_00",
+            "text": "someone"
+          },
+          {
+            "start": 11.765,
+            "end": 12.005,
+            "speaker": "SPEAKER_00",
+            "text": "else"
+          },
+          {
+            "start": 12.005,
+            "end": 12.565,
+            "speaker": "SPEAKER_00",
+            "text": "interrupts"
+          },
+          {
+            "start": 12.565,
+            "end": 12.725,
+            "speaker": "SPEAKER_00",
+            "text": "to"
+          },
+          {
+            "start": 12.725,
+            "end": 13.285,
+            "speaker": "SPEAKER_00",
+            "text": "agree."
+          },
+          {
+            "start": 13.065,
+            "end": 13.145,
+            "speaker": "SPEAKER_01",
+            "text": "Or"
+          },
+          {
+            "start": 13.305,
+            "end": 13.385,
+            "speaker": "SPEAKER_01",
+            "text": "just"
+          },
+          {
+            "start": 13.385,
+            "end": 13.705,
+            "speaker": "SPEAKER_01",
+            "text": "talks"
+          },
+          {
+            "start": 13.705,
+            "end": 13.865,
+            "speaker": "SPEAKER_01",
+            "text": "right"
+          },
+          {
+            "start": 13.865,
+            "end": 14.025,
+            "speaker": "SPEAKER_01",
+            "text": "over"
+          },
+          {
+            "start": 14.025,
+            "end": 14.185,
+            "speaker": "SPEAKER_01",
+            "text": "them."
+          },
+          {
+            "start": 14.185,
+            "end": 14.585,
+            "speaker": "SPEAKER_00",
+            "text": "Right."
+          },
+          {
+            "start": 14.745,
+            "end": 14.825,
+            "speaker": "SPEAKER_00",
+            "text": "And"
+          },
+          {
+            "start": 15.065,
+            "end": 15.225,
+            "speaker": "SPEAKER_00",
+            "text": "the"
+          },
+          {
+            "start": 15.225,
+            "end": 15.385,
+            "speaker": "SPEAKER_00",
+            "text": "third"
+          },
+          {
+            "start": 15.545,
+            "end": 15.785,
+            "speaker": "SPEAKER_00",
+            "text": "person"
+          },
+          {
+            "start": 15.785,
+            "end": 16.025,
+            "speaker": "SPEAKER_00",
+            "text": "clears"
+          },
+          {
+            "start": 16.185,
+            "end": 16.345,
+            "speaker": "SPEAKER_00",
+            "text": "their"
+          },
+          {
+            "start": 16.345,
+            "end": 16.585,
+            "speaker": "SPEAKER_00",
+            "text": "throat"
+          },
+          {
+            "start": 16.665,
+            "end": 16.825,
+            "speaker": "SPEAKER_00",
+            "text": "and"
+          },
+          {
+            "start": 16.825,
+            "end": 17.225,
+            "speaker": "SPEAKER_00",
+            "text": "suddenly"
+          },
+          {
+            "start": 17.225,
+            "end": 17.465,
+            "speaker": "SPEAKER_00",
+            "text": "everyone"
+          },
+          {
+            "start": 17.465,
+            "end": 17.625,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 17.625,
+            "end": 18.105,
+            "speaker": "SPEAKER_00",
+            "text": "laughing"
+          },
+          {
+            "start": 18.105,
+            "end": 18.265,
+            "speaker": "SPEAKER_00",
+            "text": "over"
+          },
+          {
+            "start": 18.265,
+            "end": 18.505,
+            "speaker": "SPEAKER_00",
+            "text": "each"
+          },
+          {
+            "start": 18.505,
+            "end": 18.665,
+            "speaker": "SPEAKER_00",
+            "text": "other."
+          },
+          {
+            "start": 19.085,
+            "end": 19.405,
+            "speaker": "SPEAKER_00",
+            "text": "For"
+          },
+          {
+            "start": 19.405,
+            "end": 19.485,
+            "speaker": "SPEAKER_00",
+            "text": "you,"
+          },
+          {
+            "start": 19.645,
+            "end": 19.805,
+            "speaker": "SPEAKER_00",
+            "text": "as"
+          },
+          {
+            "start": 19.805,
+            "end": 19.885,
+            "speaker": "SPEAKER_00",
+            "text": "a"
+          },
+          {
+            "start": 19.885,
+            "end": 20.125,
+            "speaker": "SPEAKER_00",
+            "text": "human"
+          },
+          {
+            "start": 20.205,
+            "end": 20.365,
+            "speaker": "SPEAKER_00",
+            "text": "in"
+          },
+          {
+            "start": 20.365,
+            "end": 20.525,
+            "speaker": "SPEAKER_00",
+            "text": "that"
+          },
+          {
+            "start": 20.525,
+            "end": 20.765,
+            "speaker": "SPEAKER_00",
+            "text": "room,"
+          },
+          {
+            "start": 20.925,
+            "end": 21.325,
+            "speaker": "SPEAKER_00",
+            "text": "following"
+          },
+          {
+            "start": 21.325,
+            "end": 21.485,
+            "speaker": "SPEAKER_00",
+            "text": "that"
+          },
+          {
+            "start": 21.485,
+            "end": 22.045,
+            "speaker": "SPEAKER_00",
+            "text": "conversation"
+          },
+          {
+            "start": 21.965,
+            "end": 22.205,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 22.385,
+            "end": 22.545,
+            "speaker": "SPEAKER_00",
+            "text": "you"
+          },
+          {
+            "start": 22.545,
+            "end": 22.625,
+            "speaker": "SPEAKER_00",
+            "text": "know,"
+          },
+          {
+            "start": 22.705,
+            "end": 22.945,
+            "speaker": "SPEAKER_00",
+            "text": "it's"
+          },
+          {
+            "start": 22.945,
+            "end": 23.345,
+            "speaker": "SPEAKER_00",
+            "text": "effortless."
+          },
+          {
+            "start": 23.425,
+            "end": 23.585,
+            "speaker": "SPEAKER_00",
+            "text": "You"
+          },
+          {
+            "start": 23.585,
+            "end": 23.745,
+            "speaker": "SPEAKER_00",
+            "text": "know"
+          },
+          {
+            "start": 23.745,
+            "end": 24.225,
+            "speaker": "SPEAKER_00",
+            "text": "exactly"
+          },
+          {
+            "start": 24.065,
+            "end": 24.305,
+            "speaker": "SPEAKER_00",
+            "text": "who"
+          },
+          {
+            "start": 24.305,
+            "end": 24.545,
+            "speaker": "SPEAKER_00",
+            "text": "is"
+          },
+          {
+            "start": 24.545,
+            "end": 24.705,
+            "speaker": "SPEAKER_00",
+            "text": "who."
+          },
+          {
+            "start": 24.805,
+            "end": 25.045,
+            "speaker": "SPEAKER_01",
+            "text": "Yeah."
+          },
+          {
+            "start": 25.125,
+            "end": 25.285,
+            "speaker": "SPEAKER_01",
+            "text": "We"
+          },
+          {
+            "start": 25.285,
+            "end": 25.445,
+            "speaker": "SPEAKER_01",
+            "text": "just"
+          },
+          {
+            "start": 25.445,
+            "end": 25.765,
+            "speaker": "SPEAKER_01",
+            "text": "filter"
+          },
+          {
+            "start": 25.765,
+            "end": 25.925,
+            "speaker": "SPEAKER_01",
+            "text": "it"
+          },
+          {
+            "start": 25.925,
+            "end": 26.085,
+            "speaker": "SPEAKER_01",
+            "text": "out"
+          },
+          {
+            "start": 26.085,
+            "end": 26.485,
+            "speaker": "SPEAKER_01",
+            "text": "automatically."
+          },
+          {
+            "start": 26.785,
+            "end": 27.185,
+            "speaker": "SPEAKER_00",
+            "text": "Right."
+          },
+          {
+            "start": 27.985,
+            "end": 28.225,
+            "speaker": "SPEAKER_00",
+            "text": "But"
+          },
+          {
+            "start": 28.225,
+            "end": 28.385,
+            "speaker": "SPEAKER_00",
+            "text": "for"
+          },
+          {
+            "start": 28.385,
+            "end": 28.625,
+            "speaker": "SPEAKER_00",
+            "text": "an"
+          },
+          {
+            "start": 28.625,
+            "end": 29.105,
+            "speaker": "SPEAKER_00",
+            "text": "AI,"
+          },
+          {
+            "start": 29.465,
+            "end": 29.705,
+            "speaker": "SPEAKER_00",
+            "text": "that"
+          },
+          {
+            "start": 29.705,
+            "end": 30.0,
+            "speaker": "SPEAKER_00",
+            "text": "chaotic"
+          }
+        ],
+        "width": "100%"
+      }
+    },
+    "195dfb2900f9465cada9e04e17dba9ab": {
+      "model_name": "LayoutModel",
+      "model_module": "@jupyter-widgets/base",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/base",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LayoutModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/base",
+        "_view_module_version": "2.0.0",
+        "_view_name": "LayoutView",
+        "align_content": null,
+        "align_items": null,
+        "align_self": null,
+        "border_bottom": null,
+        "border_left": null,
+        "border_right": null,
+        "border_top": null,
+        "bottom": null,
+        "display": null,
+        "flex": null,
+        "flex_flow": null,
+        "grid_area": null,
+        "grid_auto_columns": null,
+        "grid_auto_flow": null,
+        "grid_auto_rows": null,
+        "grid_column": null,
+        "grid_gap": null,
+        "grid_row": null,
+        "grid_template_areas": null,
+        "grid_template_columns": null,
+        "grid_template_rows": null,
+        "height": null,
+        "justify_content": null,
+        "justify_items": null,
+        "left": null,
+        "margin": null,
+        "max_height": null,
+        "max_width": null,
+        "min_height": null,
+        "min_width": null,
+        "object_fit": null,
+        "object_position": null,
+        "order": null,
+        "overflow": null,
+        "padding": null,
+        "right": null,
+        "top": null,
+        "visibility": null,
+        "width": null
+      }
+    },
+    "346fee7673824523b87a0e2ba673ecfc": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_0bcd442490054d71b77d65237e20cc29",
+          "labels"
+        ],
+        "target": [
+          "IPY_MODEL_90d6fdd62c9d40b682e22267523ae410",
+          "value_1"
+        ]
+      }
+    },
+    "beb3bc2cd4c24800981c02b2fca7d32d": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_0bcd442490054d71b77d65237e20cc29",
+          "scroll_left"
+        ],
+        "target": [
+          "IPY_MODEL_90d6fdd62c9d40b682e22267523ae410",
+          "value_2"
+        ]
+      }
+    },
+    "1f7687f4011c4e538cafe156509e2233": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_0bcd442490054d71b77d65237e20cc29",
+          "transcript"
+        ],
+        "target": [
+          "IPY_MODEL_90d6fdd62c9d40b682e22267523ae410",
+          "value_3"
+        ]
+      }
+    },
+    "56be278823964f7287df9fb5f4f827a0": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_0bcd442490054d71b77d65237e20cc29",
+          "width"
+        ],
+        "target": [
+          "IPY_MODEL_90d6fdd62c9d40b682e22267523ae410",
+          "value_4"
+        ]
+      }
+    },
+    "806789f59d0b452bb958ffeb9c880c50": {
+      "model_name": "LayoutModel",
+      "model_module": "@jupyter-widgets/base",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/base",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LayoutModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/base",
+        "_view_module_version": "2.0.0",
+        "_view_name": "LayoutView",
+        "align_content": null,
+        "align_items": null,
+        "align_self": null,
+        "border_bottom": null,
+        "border_left": null,
+        "border_right": null,
+        "border_top": null,
+        "bottom": null,
+        "display": null,
+        "flex": null,
+        "flex_flow": null,
+        "grid_area": null,
+        "grid_auto_columns": null,
+        "grid_auto_flow": null,
+        "grid_auto_rows": null,
+        "grid_column": null,
+        "grid_gap": null,
+        "grid_row": null,
+        "grid_template_areas": null,
+        "grid_template_columns": null,
+        "grid_template_rows": null,
+        "height": null,
+        "justify_content": null,
+        "justify_items": null,
+        "left": null,
+        "margin": null,
+        "max_height": null,
+        "max_width": null,
+        "min_height": null,
+        "min_width": null,
+        "object_fit": null,
+        "object_position": null,
+        "order": null,
+        "overflow": null,
+        "padding": null,
+        "right": null,
+        "top": null,
+        "visibility": null,
+        "width": null
+      }
+    },
+    "3c113613fc634795b5c0541307e454b5": {
+      "model_name": "AnyModel",
+      "model_module": "anywidget",
+      "model_module_version": "~0.11.*",
+      "state": {
+        "_anywidget_id": "ipyannote.blocks.labels.Labels",
+        "_css": ".ipyannote-labels button{border-radius:0;border:0;cursor:pointer;font-family:Roboto,sans-serif;font-size:1em;margin:2px;padding:3px 10px;transition:transform .25s ease-in-out}\n",
+        "_dom_classes": [],
+        "_esm": "function d(e){if(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(e))return e;let n=document.createElement(\"div\");n.style.color=e,document.body.appendChild(n);let t=getComputedStyle(n).color;document.body.removeChild(n);let a=t.match(/rgba?\\(\\s*(\\d+),\\s*(\\d+),\\s*(\\d+)/);if(!a)return\"#000000\";let i=parseInt(a[1],10),l=parseInt(a[2],10),r=parseInt(a[3],10);return\"#\"+[i,l,r].map(s=>s.toString(16).padStart(2,\"0\")).join(\"\")}var g=e=>{let n=/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.exec(e);if(!n)return null;let t=n[1];return t.length===3&&(t=t.split(\"\").map(a=>a+a).join(\"\")),\"#\"+t},p=e=>{let n=g(e);if(!n)return!1;let t=parseInt(n.slice(1),16),a=t>>16&255,i=t>>8&255,l=t&255;return .2126*a+.7152*i+.0722*l>128};function b({model:e,el:n}){let t=document.createElement(\"div\");t.tabIndex=-1;function a(){let i={...e.get(\"labels\")},l=e.get(\"active_label\");for(;t.firstChild;)t.removeChild(t.firstChild);for(let r in i){let s=r==l,o=document.createElement(\"button\");o.addEventListener(\"click\",()=>{e.get(\"active_label\")==r?e.set(\"active_label\",null):e.set(\"active_label\",r),e.save_changes()}),o.textContent=r,o.style.backgroundColor=i[r];let c=p(d(i[r]))?\"black\":\"white\";o.style.color=c,s&&(o.classList.add(\"active_label\"),c===\"white\"?o.style.backgroundImage=\"repeating-linear-gradient(45deg, transparent, transparent 10px, #888 10px, #888 15px)\":o.style.backgroundImage=\"repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 1) 10px, rgba(255, 255, 255, 1) 15px)\"),t.appendChild(o)}}return e.on(\"change:labels\",a),e.on(\"change:active_label\",a),a(),n.classList.add(\"ipyannote\",\"ipyannote-labels\"),n.appendChild(t),()=>{}}var y={render:b};export{y as default};\n",
+        "_model_module": "anywidget",
+        "_model_module_version": "~0.11.*",
+        "_model_name": "AnyModel",
+        "_view_count": null,
+        "_view_module": "anywidget",
+        "_view_module_version": "~0.11.*",
+        "_view_name": "AnyView",
+        "active_label": null,
+        "labels": {
+          "SPEAKER_00": "#008b61",
+          "SPEAKER_01": "#7661c4"
+        },
+        "layout": "IPY_MODEL_454ea40c3430424992183472836c60a1",
+        "tabbable": null,
+        "tooltip": null
+      }
+    },
+    "454ea40c3430424992183472836c60a1": {
+      "model_name": "LayoutModel",
+      "model_module": "@jupyter-widgets/base",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/base",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LayoutModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/base",
+        "_view_module_version": "2.0.0",
+        "_view_name": "LayoutView",
+        "align_content": null,
+        "align_items": null,
+        "align_self": null,
+        "border_bottom": null,
+        "border_left": null,
+        "border_right": null,
+        "border_top": null,
+        "bottom": null,
+        "display": null,
+        "flex": null,
+        "flex_flow": null,
+        "grid_area": null,
+        "grid_auto_columns": null,
+        "grid_auto_flow": null,
+        "grid_auto_rows": null,
+        "grid_column": null,
+        "grid_gap": null,
+        "grid_row": null,
+        "grid_template_areas": null,
+        "grid_template_columns": null,
+        "grid_template_rows": null,
+        "height": null,
+        "justify_content": null,
+        "justify_items": null,
+        "left": null,
+        "margin": null,
+        "max_height": null,
+        "max_width": null,
+        "min_height": null,
+        "min_width": null,
+        "object_fit": null,
+        "object_position": null,
+        "order": null,
+        "overflow": null,
+        "padding": null,
+        "right": null,
+        "top": null,
+        "visibility": null,
+        "width": null
+      }
+    },
+    "5588b6184d314e16a88934b90cef5dfe": {
+      "model_name": "LinkModel",
+      "model_module": "@jupyter-widgets/controls",
+      "model_module_version": "2.0.0",
+      "state": {
+        "_model_module": "@jupyter-widgets/controls",
+        "_model_module_version": "2.0.0",
+        "_model_name": "LinkModel",
+        "_view_count": null,
+        "_view_module": "@jupyter-widgets/controls",
+        "_view_module_version": "2.0.0",
+        "_view_name": null,
+        "source": [
+          "IPY_MODEL_3c113613fc634795b5c0541307e454b5",
+          "labels"
+        ],
+        "target": [
+          "IPY_MODEL_0bcd442490054d71b77d65237e20cc29",
+          "labels"
+        ]
+      }
+    }
+  }
+}
+</script>
+<div class="widget-demo"><div class="notebook-example browser-window live-example"><div class="browser-bar notebook-window-header"><div class="browser-tabs"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>htranscript.ipynb</span><button type="button" class="setup-toggle" aria-expanded="true">Hide sample setup cell</button></div></div><div class="nb-row"><span class="nb-prompt">In [1]:</span><div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote</span><span class="w"> </span><span class="kn">import</span> <span class="n">sample</span>
+
+<span class="n">words</span> <span class="o">=</span> <span class="n">sample</span><span class="o">.</span><span class="n">WORDS</span>
+<span class="c1"># [{"start": 0.125, "end": 0.205, "speaker": "SPEAKER_00", "text": "So"}, ...]</span>
+
+<span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"SPEAKER_00"</span><span class="p">:</span> <span class="s2">"#008b61"</span><span class="p">,</span> <span class="s2">"SPEAKER_01"</span><span class="p">:</span> <span class="s2">"#7661c4"</span><span class="p">}</span>
+<span class="c1"># SPEAKER_00 is green and SPEAKER_01 is purple.</span>
+</code></pre></div></div><div class="nb-row"><span class="nb-prompt">In [2]:</span><div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipyannote</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTranscript</span><span class="p">,</span> <span class="n">Labels</span>
+
+<span class="n">widget</span> <span class="o">=</span> <span class="n">HTranscript</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">Labels</span><span class="p">(</span><span class="n">colors</span><span class="p">))</span>
+<span class="n">widget</span>
+</code></pre></div></div><div class="nb-row nb-output"><span class="nb-prompt">Out[2]:</span><div class="example-body"><p class="example-status" role="status">Loading widgets…</p><script type="application/vnd.jupyter.widget-view+json">
+{"version_major": 2, "version_minor": 0, "model_id": "0bcd442490054d71b77d65237e20cc29"}
+</script>
+</div></div></div><div class="example-actions"><a href="../notebooks/htranscript.ipynb" download>Download notebook</a></div><script type="application/vnd.jupyter.widget-view+json">
+{"version_major": 2, "version_minor": 0, "model_id": "90d6fdd62c9d40b682e22267523ae410"}
+</script>
+</div><p class="embed-caption">From <a href="https://www.pyannote.ai">pyannoteAI</a>, with 💚. MIT licensed.</p></body></html>
