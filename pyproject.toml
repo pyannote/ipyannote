@@ -1,0 +1,110 @@
+[project]
+name = "ipyannote"
+description = "Interactive pyannote widgets"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Hervé BREDIN", email = "herve@pyannote.ai" }
+]
+requires-python = ">=3.10"
+
+dynamic = [
+  "version",
+  "readme",
+]
+
+dependencies = [
+    "anywidget>=0.9.13",
+    "numpy>=1.0.0",
+    "pyannote-core>=5.0.0",
+    "pyannote-metrics>=3.2.1",
+    "scipy>=1.14.1",
+]
+
+[project.urls]
+Homepage = "https://pyannote.github.io/ipyannote/"
+Documentation = "https://pyannote.github.io/ipyannote/"
+Repository = "https://github.com/pyannote/ipyannote"
+Issues = "https://github.com/pyannote/ipyannote/issues"
+Changelog = "https://github.com/pyannote/ipyannote/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+doc = [
+    "nbformat>=5.10",
+    "markdown>=3.7,<4",
+    "pygments>=2.18,<3",
+    "meeteval>=0.4.3",
+]
+test = [
+    "pytest>=8",
+]
+wer = [
+    "meeteval>=0.4.3",
+]
+io = [
+    "torchcodec",
+]
+# Dependency groups (recognized by `uv`). For more details, visit:
+# https://peps.python.org/pep-0735/
+[dependency-groups]
+dev = [
+    "watchfiles",
+    "jupyterlab",
+    "ipykernel>=6.29.5",
+    "pyannote-audio>=4.0.4",
+]
+
+[build-system]
+requires = ["hatchling", "hatch-vcs", "hatch-fancy-pypi-readme"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+# GitHub resolves relative links in private repositories. PyPI needs full URLs.
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((\.github/social-preview\.png)\)'
+replacement = '](https://raw.githubusercontent.com/pyannote/ipyannote/main/\1)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((example\.ipynb|LICENSE)\)'
+replacement = '](https://github.com/pyannote/ipyannote/blob/main/\1)'
+
+[tool.hatch.build]
+only-packages = true
+artifacts = ["src/ipyannote/static/*"]
+
+[tool.hatch.build.hooks.jupyter-builder]
+build-function = "hatch_jupyter_builder.npm_builder"
+ensured-targets = [
+    "src/ipyannote/static/waveform.js", 
+    "src/ipyannote/static/controls.js", 
+    "src/ipyannote/static/labels.js", 
+    "src/ipyannote/static/vtranscript.js", 
+    "src/ipyannote/static/htranscript.js",
+    "src/ipyannote/static/series.js",
+    "src/ipyannote/static/timeline.js",
+    "src/ipyannote/static/spectrogram.js",
+    "src/ipyannote/static/trait_inspector.js",
+]
+skip-if-exists = [
+    "src/ipyannote/static/waveform.js", 
+    "src/ipyannote/static/controls.js", 
+    "src/ipyannote/static/labels.js", 
+    "src/ipyannote/static/vtranscript.js", 
+    "src/ipyannote/static/htranscript.js",
+    "src/ipyannote/static/series.js",
+    "src/ipyannote/static/timeline.js",
+    "src/ipyannote/static/spectrogram.js",
+    "src/ipyannote/static/trait_inspector.js",
+]
+dependencies = ["hatch-jupyter-builder>=0.5.0"]
+
+[tool.hatch.build.hooks.jupyter-builder.build-kwargs]
+npm = "npm"
+build_cmd = "build"
+

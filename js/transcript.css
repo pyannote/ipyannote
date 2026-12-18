@@ -1,0 +1,15 @@
+.ipyannote-transcript .transcript-segment {
+    background-color: var(--speaker-color);
+    color: var(--speaker-text-color);
+}
+
+.ipyannote-transcript .transcript-segment.future {
+    background-color: color-mix(in srgb, var(--speaker-color) 25%, transparent);
+    color: inherit;
+}
+
+.ipyannote-transcript .transcript-segment.active {
+    font-weight: bold;
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}

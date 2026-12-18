@@ -1,0 +1,15 @@
+{
+	"scripts": {
+		"dev": "npm run build -- --sourcemap=inline --watch",
+		"build": "esbuild js/waveform.ts js/controls.ts js/labels.ts js/vtranscript.ts js/htranscript.ts js/series.ts js/timeline.ts js/spectrogram.ts js/trait_inspector.ts --minify --format=esm --bundle --outdir=src/ipyannote/static",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@anywidget/types": "^0.2.0",
+		"esbuild": "^0.24.0",
+		"typescript": "^5.7.2"
+	},
+	"dependencies": {
+		"wavesurfer.js": "^7.10.0"
+	}
+}

@@ -1,0 +1,126 @@
+div::part(region) {
+    opacity: 80%;
+}
+
+div::part(active) {
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 255, 255) 10px,
+        rgba(255, 255, 255) 15px
+    );
+}
+
+div::part(marker) {
+    z-index: 4;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px #fff;
+}
+
+div::part(ipyannote-marker-label) {
+    position: absolute;
+    top: 4px;
+    left: -1px;
+    width: max-content;
+    max-width: 16em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #17212b;
+    color: #fff;
+    font: 600 13px/1.4 system-ui, sans-serif;
+    box-shadow: 0 0 0 1px #fff, 0 2px 5px #0003;
+}
+
+/* Focus state: gray background highlight to indicate keyboard shortcuts are active */
+.ipyannote:focus {
+    outline: none;
+}
+
+.ipyannote:focus-visible {
+    outline: none;
+}
+
+.ipyannote.focused {
+    outline: none;
+}
+
+.ipyannote.focused > div {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Action HUD: flashes the label of the last shortcut that was triggered */
+.ipyannote-action-hud {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 10000;
+    background: #fff;
+    color: #18201d;
+    border: 1px solid #d5dad7;
+    box-shadow: 0 2px 8px #0002;
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    max-width: calc(100% - 20px);
+    font: 500 14px/1.45 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.ipyannote-action-hud.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ipyannote-action-hud .hud-device {
+    font-size: 1.55em;
+    line-height: 1.2;
+}
+
+.ipyannote-action-hud .hud-keys {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: none;
+}
+
+.ipyannote-action-hud .hud-keys kbd {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 1.8em;
+    padding: 0 0.45em;
+    border: 1px solid #c8c9c9;
+    border-bottom-width: 3px;
+    border-radius: 5px;
+    background: #f7f9f8;
+    color: #18201d;
+    font: 600 0.88em/1.45 system-ui, sans-serif;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.ipyannote-action-hud[data-device="Gamepad"] .hud-keys kbd {
+    border-radius: 999px;
+}
+
+.ipyannote-action-hud .hud-keys kbd span {
+    display: inline-block;
+    font-size: 1.5em;
+    line-height: 1.3;
+    vertical-align: middle;
+}
+
+.ipyannote-action-hud .hud-inactive {
+    filter: grayscale(1);
+    opacity: 0.3;
+}

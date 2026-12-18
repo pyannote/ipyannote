@@ -1,0 +1,95 @@
+.ipyannote-trait-inspector {
+  width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere;
+  font: 14px/1.55 system-ui, sans-serif; color: var(--ink, inherit);
+}
+.ipyannote-trait-inspector section {
+  border: 1px solid var(--line, #abb6b966); border-radius: 12px;
+  padding: 16px; margin: 0 0 16px;
+}
+.ipyannote-trait-inspector .trait-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 12px;
+}
+.ipyannote-trait-inspector h3 {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
+  min-width: 0; margin: 0; font-size: 16px; line-height: 1.4;
+}
+.ipyannote-trait-inspector h3 code { font: 650 1em ui-monospace, monospace; background: none; padding: 0; border: 0; }
+.ipyannote-trait-inspector small { font: 13px ui-monospace, monospace; color: var(--muted, inherit); }
+.ipyannote-trait-inspector p { margin: 6px 0; }
+.ipyannote-trait-inspector .trait-live-value {
+  position: relative; display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  box-sizing: border-box; flex: none; max-width: 55%;
+  padding: 6px 10px; background: var(--code, #80808012); border-radius: 7px;
+}
+.ipyannote-trait-inspector .trait-preview-wrapper {
+  display: flex; align-items: center; align-self: stretch; min-width: 0;
+}
+.ipyannote-trait-inspector .trait-preview {
+  display: block;
+  overflow: hidden; text-overflow: ellipsis; font: 13px/1.5 ui-monospace, monospace;
+}
+.ipyannote-trait-inspector .trait-separator {
+  flex: none; height: 1.15em; margin: 0 2px; border-left: 1px solid currentColor; opacity: .28;
+}
+.ipyannote-trait-inspector .trait-live-value strong { font-size: 12px; color: var(--green, inherit); }
+.ipyannote-trait-inspector pre {
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 12em; overflow: auto;
+  font: 13px/1.5 ui-monospace, monospace; color: inherit; margin: 4px 0 0; padding: 0; background: none; border: 0;
+}
+.ipyannote-trait-inspector pre.trait-full-value {
+  position: absolute; z-index: 4; right: 0; top: calc(100% - 7px); margin: 0;
+  box-sizing: border-box; width: max-content; max-width: min(36rem, 76vw);
+  max-height: 40vh; overflow: auto; overscroll-behavior: contain; padding: 12px;
+  white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line, #8888);
+  color: var(--ink, CanvasText); background: var(--bg, Canvas);
+  border-radius: 8px; box-shadow: 0 6px 24px #0003;
+}
+.ipyannote-trait-inspector pre.trait-full-value.above { top: auto; bottom: calc(100% - 7px); }
+.ipyannote-trait-inspector pre.trait-full-value[hidden] { display: none; }
+.ipyannote-trait-inspector details { margin: 8px 0; padding: 0; border: 0; }
+.ipyannote-trait-inspector summary { font-size: 13px; font-weight: 500; cursor: pointer; }
+.ipyannote-trait-inspector .trait-tip strong { margin-right: 8px; }
+.ipyannote-trait-inspector .trait-tip strong[role="img"] {
+  display: inline-block; width: 1.4em; text-align: center;
+  font-size: 1.55em; font-weight: normal; line-height: 1.2; vertical-align: middle;
+}
+
+.ipyannote-trait-inspector .trait-notebook {
+  position: relative; display: flex; cursor: help;
+}
+.ipyannote-trait-inspector .trait-tooltip {
+  display: none; position: absolute; z-index: 3; top: 100%; right: -46px;
+  box-sizing: border-box; width: min(230px, 55vw); white-space: normal; padding: 8px 10px; border-radius: 6px;
+  color: white; background: #25272b; font: 13px/1.45 system-ui, sans-serif;
+}
+.ipyannote-trait-inspector .trait-notebook:is(:hover, :focus) .trait-tooltip { display: block; }
+.ipyannote-trait-inspector .trait-notebook svg { width: 18px; height: 20px; flex: none; }
+.ipyannote-trait-inspector :is(input, select, textarea, button) {
+  box-sizing: border-box; max-width: 100%; color: inherit; background: var(--code, #80808012);
+  border: 1px solid var(--muted, #838a90); padding: 4px 6px; border-radius: 5px;
+  font: 13px/1.5 ui-monospace, monospace;
+}
+.ipyannote-trait-inspector select option { color: CanvasText; background: Canvas; }
+.ipyannote-trait-inspector .trait-live-value :is(input, select) { min-width: 0; margin: 0; }
+.ipyannote-trait-inspector input[type=number] { width: 8em; text-align: right; }
+.ipyannote-trait-inspector input[type=checkbox] { width: 18px; height: 18px; cursor: pointer; }
+.ipyannote-trait-inspector .trait-live-value.trait-colors {
+  flex: 0 1 auto; min-width: 0; max-width: 100%;
+}
+.ipyannote-trait-inspector .trait-header:has(.trait-colors) h3 { flex: none; max-width: 100%; }
+.ipyannote-trait-inspector .trait-palette { overflow-x: auto; text-overflow: clip; }
+.ipyannote-trait-inspector .trait-palette label { display: inline; margin: 0; font: inherit; }
+.ipyannote-trait-inspector input[type=color] {
+  width: 32px; height: 18px; vertical-align: middle; padding: 0; cursor: pointer; border: 0;
+}
+.ipyannote-trait-inspector input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.ipyannote-trait-inspector input[type=color]::-webkit-color-swatch { border: 0; border-radius: 3px; }
+.ipyannote-trait-inspector input[type=color]::-moz-color-swatch { border: 0; border-radius: 3px; }
+.ipyannote-trait-inspector .trait-json textarea { display: block; width: 100%; height: 14em; resize: vertical; margin: 8px 0; }
+.ipyannote-trait-inspector .trait-json button { cursor: pointer; margin-right: 8px; }
+.ipyannote-trait-inspector .trait-json [role=alert] { color: light-dark(#ae2121, #ff9494); }
+@media (max-width: 540px) {
+  .ipyannote-trait-inspector .trait-header { flex-wrap: wrap; }
+  .ipyannote-trait-inspector .trait-live-value { max-width: 100%; margin-left: auto; }
+}

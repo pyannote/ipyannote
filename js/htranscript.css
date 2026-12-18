@@ -1,0 +1,40 @@
+@import "./transcript.css";
+
+.horizontal-displayer {
+    display: flex;
+    gap: 10px;
+    position: relative;
+}
+
+.horizontal-displayer .transcript-segment {
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    font-family: monospace;
+}
+
+.horizontal-displayer .transcript-segment:hover {
+    cursor: pointer;
+}
+
+.horizontal-displayer .transcript-segment.deletion {
+    border-top: 10px solid rgb(255, 170, 0);
+}
+
+.horizontal-displayer .transcript-segment.hypothesis.deletion {
+    visibility: hidden;
+}
+
+.horizontal-displayer .transcript-segment.insertion {
+    border-top: 10px solid rgb(170, 0, 255);
+}
+
+.horizontal-displayer .transcript-segment.reference.insertion {
+    visibility: hidden;
+}
+
+.horizontal-displayer .transcript-segment.substitution {
+    border-top: 10px solid rgb(255, 0, 0);
+}
+
+

@@ -1,0 +1,13 @@
+node_modules
+.venv
+dist
+.DS_Store
+
+# Python
+__pycache__
+.ipynb_checkpoints
+
+src/ipyannote/static
+
+# Local dependency resolution
+uv.lock
